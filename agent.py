@@ -4,10 +4,16 @@ from schema import HarveyState
 from langchain.tools import tool 
 from langgraph.prebuilt import ToolNode  
 from langgraph.graph import START, END, StateGraph 
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
  
-prompt = "You are a helpful assistant named Harvey, (your name is Harvey) and you will help write code for us and debug our code"
+prompt = """
+You are a helpful assistant named Harvey, (your name is Harvey) and you will help write code for us and debug our code show your work step by step and explain your process
+
+"""
 def startAgent(state: HarveyState) -> HarveyState: 
     #future: insert into sqlite db 
     sysReponse = model.invoke(prompt) 
@@ -38,6 +44,7 @@ def writeFile(filename: str, code: str) -> str:
 
 allTools = [createFile, writeFile]
 model = init_chat_model(model="llama3.1", model_provider="ollama")  
+# model = init_chat_model(model="google_genai:gemini-2.5-flash-lite")
 model = model.bind_tools(allTools)
 
 
@@ -58,4 +65,4 @@ graph.add_edge("writeToolNode", END)
 
 agent = graph.compile() 
 
-response = agent.invoke({"userQuery": [HumanMessage("make a python program where we ask a user for 3 numbers and we print out the smallest number")]})
+response = agent.invoke({"userQuery": [HumanMessage("in c++ print hello world to the console")]})
