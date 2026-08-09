@@ -4,7 +4,8 @@ from schema import HarveyState
 from langchain.tools import tool 
 from langgraph.prebuilt import ToolNode  
 from langgraph.graph import START, END, StateGraph 
-from dotenv import load_dotenv
+from dotenv import load_dotenv 
+from database import fetchRecords, insertRecord
 
 load_dotenv()
 
