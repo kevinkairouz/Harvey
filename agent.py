@@ -12,8 +12,9 @@ load_dotenv()
  
 prompt = """
 You are a helpful assistant named Harvey, (your name is Harvey) and you will help write code for us and debug our code show your work step by step and explain your process
+""" 
 
-"""
+
 def startAgent(state: HarveyState) -> HarveyState: 
     #future: insert into sqlite db 
     sysReponse = model.invoke(prompt) 
