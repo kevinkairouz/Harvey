@@ -5,7 +5,12 @@ from langchain.tools import tool
 from langgraph.prebuilt import ToolNode  
 from langgraph.graph import START, END, StateGraph 
 from dotenv import load_dotenv 
-from database import fetchRecords, insertRecord
+from database import fetchRecords, insertRecord 
+from langchain_ollama import OllamaEmbeddings
+from langchain_core.vectorstores import InMemoryVectorStore 
+from langchain_core.documents import Document 
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_core.documents import Document
 
 load_dotenv()
 
@@ -23,7 +28,12 @@ def startAgent(state: HarveyState) -> HarveyState:
     state["harvey_response"].append(harveyResponse) 
     return state 
 
+#TODO: finish this tool
+@tool 
+def retrieveSyntax(query: str) -> list[Document]: 
+    """"""
 
+    ...
 
 @tool 
 def createFile(filename: str) -> str: 
@@ -39,13 +49,16 @@ def writeFile(filename: str, code: str) -> str:
     """ 
     with open(filename, "w") as file: 
         numChars = file.write(code) 
-    return f"Successfully wrote to {filename}"
+    return f"Successfully wrote to {filename}" 
+
 
 
 
 
 allTools = [createFile, writeFile]
-model = init_chat_model(model="llama3.1", model_provider="ollama")  
+model = init_chat_model(model="qwen3.5:9b", model_provider="ollama") 
+
+# model = init_chat_model(model="llama3.1", model_provider="ollama")  
 # model = init_chat_model(model="google_genai:gemini-2.5-flash-lite")
 model = model.bind_tools(allTools)
 
@@ -62,9 +75,13 @@ graph.add_edge(START, "startAgent")
 graph.add_edge("startAgent", "createToolNode") 
 graph.add_edge("createToolNode", "writeToolNode") 
 graph.add_edge("writeToolNode", END) 
-
-
-
 agent = graph.compile() 
 
-response = agent.invoke({"userQuery": [HumanMessage("in c++ print hello world to the console")]})
+
+def invokeAgent(query: str) -> str: 
+    body = HarveyState({"userQuery": [HumanMessage(content=query)]})
+    response = agent.invoke(body)
+    lastResponse = response["harvey_response"][-1]
+    return lastResponse
+
+print(invokeAgent("create a python file that prints hello there"))
