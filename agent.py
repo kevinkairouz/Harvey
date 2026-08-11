@@ -31,7 +31,8 @@ def startAgent(state: HarveyState) -> HarveyState:
 #TODO: finish this tool
 @tool 
 def retrieveSyntax(query: str) -> list[Document]: 
-    """"""
+    """Retrieves syntax to check syntax and concepts in cpp or python (will be updated for other langauges later)""" 
+    return 
 
     ...
 
@@ -69,9 +70,13 @@ graph = StateGraph(HarveyState)
 graph.add_node(startAgent) 
 createToolNode = ToolNode([createFile], name="createToolNode", messages_key="harvey_response") 
 writeToolNode = ToolNode([writeFile], name="writeToolNode", messages_key="harvey_response") 
+syntaxToolNode = ToolNode([])
+
+
 graph.add_node(writeToolNode)  
 graph.add_node(createToolNode)
 graph.add_edge(START, "startAgent") 
+ 
 graph.add_edge("startAgent", "createToolNode") 
 graph.add_edge("createToolNode", "writeToolNode") 
 graph.add_edge("writeToolNode", END) 
@@ -84,4 +89,4 @@ def invokeAgent(query: str) -> str:
     lastResponse = response["harvey_response"][-1]
     return lastResponse
 
-print(invokeAgent("create a python file that prints hello there"))
+# print(invokeAgent("create a python file that prints hello there"))
