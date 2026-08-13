@@ -34,18 +34,13 @@ def preprocessQuery(state: HarveyState) -> str:
 
 
 #double check this node to get working
-def rewriteQuery(state: HarveyState) -> dict | str: 
+def rewriteQuery(state: HarveyState) -> dict: 
     sysprompt = "Can you please rewrite this query to help make more sense (give us the new query ONLY): " 
     sysprompt += state["userQuery"][-1].content  
     sys = HumanMessage(sysprompt)
     newQuery = model.invoke([sys]) 
-    user_choice = input(f"is this query ok for Harvey -> {newQuery.content}") 
-    if user_choice == "y":
-        return {"userQuery": [newQuery], "harvey_response": [sys]}
-    else:
-
-        ... 
-
+    # user_choice = input(f"here is a recomended query, is this query ok for Harvey -> {newQuery.content}") 
+    if
 
 def startAgent(state: HarveyState) -> dict: 
     if len(state["userQuery"] > 3): 
@@ -58,8 +53,8 @@ def startAgent(state: HarveyState) -> dict:
 
 
 #double check from tutorial of should continue routing
-def shouldContinue(state: HarveyState): 
-    last_message = 
+# def shouldContinue(state: HarveyState): 
+#     last_message = 
 
 
 
