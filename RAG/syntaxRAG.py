@@ -49,7 +49,7 @@ vector_store.add_documents(splittedDocuments)
 
 
 
-def retrieve(query: str, k: int) -> list[Document]: 
+def retrieve(query: str, k: int = 5) -> list[Document]: 
     L = vector_store.similarity_search(query, k)
     return L 
 

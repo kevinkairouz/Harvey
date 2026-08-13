@@ -1,7 +1,8 @@
 from dataclasses import dataclass 
 from typing_extensions import TypedDict, Annotated, List, Literal
 from langchain.messages import HumanMessage, AIMessage 
-import operator 
+import operator   
+from pydantic import Field
 
 
 class HarveyState(TypedDict): 
@@ -10,7 +11,6 @@ class HarveyState(TypedDict):
 
 @dataclass
 class AgentMorale: 
-     
-    query_quality: Literal["very-poor", ""] 
-    confidenceToComplete: int
+    queryQuality: Literal["poor", "needs-work", "acceptable", "good", "great"] 
+    confidenceToComplete: int 
 
