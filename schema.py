@@ -9,8 +9,6 @@ class HarveyState(TypedDict):
     userQuery: Annotated[list[HumanMessage], operator.add]  
     harvey_response: Annotated[list[AIMessage], operator.add]  
 
-@dataclass
-class AgentMorale: 
+class AgentMorale(TypedDict): 
     queryQuality: Literal["poor", "needs-work", "acceptable", "good", "great"] 
-    confidenceToComplete: int 
 

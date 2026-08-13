@@ -27,9 +27,19 @@ def getQuery(state: HarveyState) -> dict:
     return {}
 
 def preprocessQuery(state: HarveyState) -> str: 
-    ...
+    response = measureModel.invoke(state["userQuery"][-1])
+    if response["queryQuality"] == "poor" or response["queryQuality"] == "needs-work": 
+        return "rewrite"
+    else: 
+        return "start"
+
+
+
+
 
 
 
 model = init_chat_model(model="llama3.1", model_provider="ollama")  
 measureModel = model.with_structured_output(AgentMorale)
+
+print(measureModel.invoke("help me fix thing"))
