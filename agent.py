@@ -23,7 +23,6 @@ You are a helpful assistant named Harvey, (your name is Harvey) and you will hel
 
 
 def getQuery(state: HarveyState) -> dict: 
-    currentMessage = state["userQuery"] 
     return {}
 
 def preprocessQuery(state: HarveyState) -> str: 
@@ -31,9 +30,36 @@ def preprocessQuery(state: HarveyState) -> str:
     if response["queryQuality"] == "poor" or response["queryQuality"] == "needs-work": 
         return "rewrite"
     else: 
-        return "start"
+        return "start" 
 
 
+#double check this node to get working
+def rewriteQuery(state: HarveyState) -> dict | str: 
+    sysprompt = "Can you please rewrite this query to help make more sense (give us the new query ONLY): " 
+    sysprompt += state["userQuery"][-1].content  
+    sys = HumanMessage(sysprompt)
+    newQuery = model.invoke([sys]) 
+    user_choice = input(f"is this query ok for Harvey -> {newQuery.content}") 
+    if user_choice == "y":
+        return {"userQuery": [newQuery], "harvey_response": [sys]}
+    else:
+
+        ... 
+
+
+def startAgent(state: HarveyState) -> dict: 
+    if len(state["userQuery"] > 3): 
+        state["userQuery"].pop(0)
+        response = model.invoke(state["userQuery"]) 
+        return {"harvey_response": [response]}
+    else:
+        response = model.invoke(state["userQuery"])
+        return {"harvey_response": [response]} 
+
+
+#double check from tutorial of should continue routing
+def shouldContinue(state: HarveyState): 
+    last_message = 
 
 
 
