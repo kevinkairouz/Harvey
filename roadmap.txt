@@ -8,3 +8,7 @@ second time in order for it to pick up the new information when coding
 
 we only do it twice to limit the number of llm calls in the workflow
 
+
+
+something that could be interesting is making a subgraph for the api where it is just sending 
+code back it will be a LITE version of the graph that the BaseModel uses

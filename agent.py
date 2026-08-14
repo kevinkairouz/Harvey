@@ -111,8 +111,7 @@ def appendFile(filename: str, code: str) -> str:
         file.write(code) 
     return f"Appended to {filename}"  
 
-@tool 
-def retrieveSyntax(searchquery: str, numResults: int | None = 5): 
+def retrieveSyntax(state: HarveyState) -> dict: 
     """
     Retrieves syntax and information about concepts in a desired programming language
     This function returns all relevant information 
@@ -125,11 +124,14 @@ def retrieveSyntax(searchquery: str, numResults: int | None = 5):
     fSuccessfully retreived the following information {information}
     """ 
     information: list[str] = [] 
-    documents = retrieve(searchquery, numResults) 
-    for doc in documents: 
-        information.append(doc.page_content) 
-    # response = model.invoke(information)
-    return f"Successfully retrieved the following information {information}"
+    data = "create a web-search query to assist with the following request " 
+    userQuery = state["messages"][-1].content 
+    data += userQuery  
+    query = model.invoke(data)
+
+    documents = retrieve(query.content, 5) 
+    response = model.invoke(["Keep this information in mind as this is useful for you to know", documents])
+    return {"messages": [response]}
 
 
 
@@ -141,27 +143,27 @@ def retrieveSyntax(searchquery: str, numResults: int | None = 5):
 
 
 codingTools = ToolNode([writeFile, appendFile], name="codingTools", messages_key="messages")
-retrieveNode = ToolNode([retrieveSyntax], name="retrieveNode", messages_key="messages")
+# retrieveNode = ToolNode([retrieveSyntax], name="retrieveNode", messages_key="messages")
 
 model = init_chat_model(model="llama3.1", model_provider="ollama")
 measureModel = model.with_structured_output(AgentMorale) 
-model = model.bind_tools([writeFile, appendFile, retrieveSyntax])
+model = model.bind_tools([writeFile, appendFile])
 graph = StateGraph(HarveyState) 
 graph.add_node(startAgent) 
 graph.add_node(getQuery)
 graph.add_node(rewriteQuery) 
 graph.add_node(codingTools) 
-graph.add_node(retrieveNode)
+graph.add_node(retrieveSyntax)
 graph.add_edge(START, "getQuery") 
 graph.add_conditional_edges(
     "getQuery", 
     preprocessQuery, 
-    {"rewrite": "rewriteQuery", "retrieve": "retrieveNode"}
+    {"rewrite": "rewriteQuery", "retrieve": "retrieveSyntax"}
 ) 
 graph.add_conditional_edges(
     "rewriteQuery", 
     queryAuthRoute, 
-    {"retrieve": "retrieveNode", "rewrite": "rewriteQuery", "end": END} 
+    {"retrieve": "retrieveSyntax", "rewrite": "rewriteQuery", "end": END} 
 
 ) 
 graph.add_conditional_edges(
@@ -170,10 +172,10 @@ graph.add_conditional_edges(
     {"end": END, "tool": "codingTools"}
 ) 
 
-graph.add_edge("retrieveNode", "startAgent")
+graph.add_edge("retrieveSyntax", "startAgent")
 
 graph.add_edge("codingTools", "startAgent")  
 cg = graph.compile(checkpointer=checkpointer)  
 cg.get_graph().draw_png("g.png")
-response = cg.invoke({"messages": [HumanMessage("create a hello world program in cpp")]}, config)
-print(response)
+# response = cg.invoke({"messages": [HumanMessage("create a hello world program in cpp")]}, config)
+# print(response)
