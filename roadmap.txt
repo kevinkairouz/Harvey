@@ -1,5 +1,5 @@
 1: Implement the tools writeFile, appendFile, retrieveSyntax X 
-2: create a retriever Node where we are going to invoke the LLM 2 times  
+2: create a retriever Node where we are going to invoke the LLM 2 times  X
 the first time is to ask for query based on the user's message  
 
 when we get the query we will automatically use default parameter to get 
@@ -9,6 +9,6 @@ second time in order for it to pick up the new information when coding
 we only do it twice to limit the number of llm calls in the workflow
 
 
-
+IDEA: OPTIONAL for the future
 something that could be interesting is making a subgraph for the api where it is just sending 
 code back it will be a LITE version of the graph that the BaseModel uses
