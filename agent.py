@@ -43,7 +43,6 @@ def preprocessQuery(state: HarveyState) -> str:
     else: 
         return "start"
 
-#double check this node to get working
 def rewriteQuery(state: HarveyState) -> dict: 
     sysprompt = "please rewrite this user's message for clarity your response should only be the rewritten user message: " 
     sysprompt += state["messages"][-1].content  
@@ -68,11 +67,35 @@ def queryAuthRoute(state: HarveyState) -> str:
     
 def startAgent(state: HarveyState) -> dict: 
     response = model.invoke(state["messages"][-5:]) 
-    return {"messages": [response]}
+    return {"messages": [response]} 
+
+
+def routeTool(state: HarveyState): 
+    aiResponse = state["messages"][-1] 
+    
+
+
+@tool 
+def writeFile(filename: str, code: str) -> str:
+    """
+    Writes to a file with the correct file extension (.py, .java, .cpp, .js, .html) 
+    Args: 
+    - filename: str (name of the file with correct extension e.g program.py) 
+    - code: str (the code for the specific file)
+
+    Return type (str): 
+    - returns f"Wrote to {filename}"
+    
+    """ 
+    with open(filename, "w") as file:  
+        file.write(code) 
+    return f"Wrote to {filename}"
 
 
 
-model = init_chat_model(model="llama3.1", model_provider="ollama") 
+writeTool = ToolNode([writeFile], name="writeTool", messages_key="messages")
+
+model = init_chat_model(model="llama3.1", model_provider="ollama").bind_tools([writeFile])
 
 # model = ChatGoogleGenerativeAI(model="gemini-3.6-flash")
 measureModel = model.with_structured_output(AgentMorale)
@@ -80,7 +103,7 @@ graph = StateGraph(HarveyState)
 graph.add_node(startAgent) 
 graph.add_node(getQuery)
 graph.add_node(rewriteQuery) 
-
+graph.add_node(writeTool)
 graph.add_edge(START, "getQuery") 
 graph.add_conditional_edges(
     "getQuery", 
