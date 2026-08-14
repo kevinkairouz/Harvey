@@ -1,3 +1,10 @@
-1: Implement the tools writeFile, appendFile, retrieveSyntax, 
-2: implement should continue node bc of tool calls to check for anymore tool calls 
-3: have it be in a loop to check if job is done by going to should continue 
+1: Implement the tools writeFile, appendFile, retrieveSyntax X 
+2: create a retriever Node where we are going to invoke the LLM 2 times  
+the first time is to ask for query based on the user's message  
+
+when we get the query we will automatically use default parameter to get 
+the best match of 5 searches using retrieve function and then invoke the model the 
+second time in order for it to pick up the new information when coding 
+
+we only do it twice to limit the number of llm calls in the workflow
+

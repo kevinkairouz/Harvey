@@ -41,7 +41,7 @@ def preprocessQuery(state: HarveyState) -> str:
     if response["queryQuality"] in rewriteNeeded: 
         return "rewrite" 
     else: 
-        return "start"
+        return "retrieve"
 
 def rewriteQuery(state: HarveyState) -> dict: 
     sysprompt = "please rewrite this user's message for clarity your response should only be the rewritten user message: " 
@@ -57,7 +57,7 @@ def queryAuthRoute(state: HarveyState) -> str:
     newQuery = state.get("messages")[-1].content
     humanDecision = input(f"Is this recomended query ok to use (y/n only): {newQuery}")
     if humanDecision == "y": 
-        return "start"
+        return "retrieve"
     elif humanDecision == "n": 
         return "rewrite"
     else:
@@ -70,9 +70,12 @@ def startAgent(state: HarveyState) -> dict:
     return {"messages": [response]} 
 
 
-def routeTool(state: HarveyState): 
-    aiResponse = state["messages"][-1] 
-    
+def shouldContinue(state: HarveyState) -> str: 
+    lastMessage = state["messages"][-1] 
+    if not lastMessage.tool_calls: 
+        return "end"
+    else: 
+        return "tool"
 
 
 @tool 
@@ -89,35 +92,88 @@ def writeFile(filename: str, code: str) -> str:
     """ 
     with open(filename, "w") as file:  
         file.write(code) 
-    return f"Wrote to {filename}"
+    return f"Wrote to {filename}" 
+
+@tool
+def appendFile(filename: str, code: str) -> str: 
+    """
+    Appends to a file with the correct file extension (.py, .java, .cpp, .js, .html) 
+
+    Args: 
+    - filename: str (name of the file that we will append to with the correct file extension) 
+    - code: str (the code that we will append to the file)
+    
+    Return type (str): 
+    - return f"Appended to {filename}: 
+
+    """
+    with open(filename, "a") as file: 
+        file.write(code) 
+    return f"Appended to {filename}"  
+
+@tool 
+def retrieveSyntax(searchquery: str, numResults: int | None = 5): 
+    """
+    Retrieves syntax and information about concepts in a desired programming language
+    This function returns all relevant information 
+
+    Args:  
+    - searchQuery: str 
+    - numResults: int (amount of texts/relevant texts we want back) 
+
+    Return type:  
+    fSuccessfully retreived the following information {information}
+    """ 
+    information: list[str] = [] 
+    documents = retrieve(searchquery, numResults) 
+    for doc in documents: 
+        information.append(doc.page_content) 
+    # response = model.invoke(information)
+    return f"Successfully retrieved the following information {information}"
 
 
 
-writeTool = ToolNode([writeFile], name="writeTool", messages_key="messages")
 
-model = init_chat_model(model="llama3.1", model_provider="ollama").bind_tools([writeFile])
 
-# model = ChatGoogleGenerativeAI(model="gemini-3.6-flash")
-measureModel = model.with_structured_output(AgentMorale)
+
+
+
+
+
+codingTools = ToolNode([writeFile, appendFile], name="codingTools", messages_key="messages")
+retrieveNode = ToolNode([retrieveSyntax], name="retrieveNode", messages_key="messages")
+
+model = init_chat_model(model="llama3.1", model_provider="ollama")
+measureModel = model.with_structured_output(AgentMorale) 
+model = model.bind_tools([writeFile, appendFile, retrieveSyntax])
 graph = StateGraph(HarveyState) 
 graph.add_node(startAgent) 
 graph.add_node(getQuery)
 graph.add_node(rewriteQuery) 
-graph.add_node(writeTool)
+graph.add_node(codingTools) 
+graph.add_node(retrieveNode)
 graph.add_edge(START, "getQuery") 
 graph.add_conditional_edges(
     "getQuery", 
     preprocessQuery, 
-    {"rewrite": "rewriteQuery", "start": "startAgent"}
+    {"rewrite": "rewriteQuery", "retrieve": "retrieveNode"}
 ) 
 graph.add_conditional_edges(
     "rewriteQuery", 
     queryAuthRoute, 
-    {"start": "startAgent", "rewrite": "rewriteQuery", "end": END} 
+    {"retrieve": "retrieveNode", "rewrite": "rewriteQuery", "end": END} 
 
-)
-graph.add_edge("startAgent", END) 
+) 
+graph.add_conditional_edges(
+    "startAgent", 
+    shouldContinue, 
+    {"end": END, "tool": "codingTools"}
+) 
+
+graph.add_edge("retrieveNode", "startAgent")
+
+graph.add_edge("codingTools", "startAgent")  
 cg = graph.compile(checkpointer=checkpointer)  
 cg.get_graph().draw_png("g.png")
-# response = cg.invoke({"messages": [HumanMessage("uhh fruti sweet pls tell idk")]}, config)
-# print(response)
+response = cg.invoke({"messages": [HumanMessage("create a hello world program in cpp")]}, config)
+print(response)
