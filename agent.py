@@ -1,4 +1,5 @@
-from langchain.messages import HumanMessage, AIMessage
+from langchain.messages import HumanMessage, AIMessage 
+# from langchain_core.messages import BaseMessage, AIMessage, HumanMessage
 from langchain.chat_models import init_chat_model 
 from schema import HarveyState, AgentMorale
 from langchain.tools import tool 
@@ -11,9 +12,14 @@ from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_core.documents import Document 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document 
-from RAG.syntaxRAG import retrieve
+from RAG.syntaxRAG import retrieve 
+from langgraph.checkpoint.memory import InMemorySaver 
+import uuid
+from langchain_google_genai import ChatGoogleGenerativeAI
 
 load_dotenv()
+config = {"configurable": {"thread_id": "123"}} 
+checkpointer = InMemorySaver() 
 
 
  
@@ -26,41 +32,69 @@ def getQuery(state: HarveyState) -> dict:
     return {}
 
 def preprocessQuery(state: HarveyState) -> str: 
-    response = measureModel.invoke(state["userQuery"][-1])
-    if response["queryQuality"] == "poor" or response["queryQuality"] == "needs-work": 
-        return "rewrite"
-    else: 
-        return "start" 
 
+    #In future versions will use sklearn or torch to make an ML model that classifies these thigns and make my own dataset to show the rules and classificatiosn 
+    #for Harvey 1.0 we will use google gemini for classifying
+    response = measureModel.invoke(state["messages"]) 
+    rewriteNeeded = ["poor", "needsWork", "minorErrors", "confusing"] 
+    print(response)
+    if response["queryQuality"] in rewriteNeeded: 
+        return "rewrite" 
+    else: 
+        return "start"
 
 #double check this node to get working
 def rewriteQuery(state: HarveyState) -> dict: 
-    sysprompt = "Can you please rewrite this query to help make more sense (give us the new query ONLY): " 
-    sysprompt += state["userQuery"][-1].content  
+    sysprompt = "please rewrite this user's message for clarity your response should only be the rewritten user message: " 
+    sysprompt += state["messages"][-1].content  
     sys = HumanMessage(sysprompt)
     newQuery = model.invoke([sys]) 
-    # user_choice = input(f"here is a recomended query, is this query ok for Harvey -> {newQuery.content}") 
-    if
+    return {"messages": [HumanMessage(newQuery.content)]}
 
-def startAgent(state: HarveyState) -> dict: 
-    if len(state["userQuery"] > 3): 
-        state["userQuery"].pop(0)
-        response = model.invoke(state["userQuery"]) 
-        return {"harvey_response": [response]}
+
+
+
+def queryAuthRoute(state: HarveyState) -> str:
+    newQuery = state.get("messages")[-1].content
+    humanDecision = input(f"Is this recomended query ok to use (y/n only): {newQuery}")
+    if humanDecision == "y": 
+        return "start"
+    elif humanDecision == "n": 
+        return "rewrite"
     else:
-        response = model.invoke(state["userQuery"])
-        return {"harvey_response": [response]} 
+        return "end"
 
 
-#double check from tutorial of should continue routing
-# def shouldContinue(state: HarveyState): 
-#     last_message = 
-
-
+    
+def startAgent(state: HarveyState) -> dict: 
+    response = model.invoke(state["messages"][-5:]) 
+    return {"messages": [response]}
 
 
 
-model = init_chat_model(model="llama3.1", model_provider="ollama")  
+model = init_chat_model(model="llama3.1", model_provider="ollama") 
+
+# model = ChatGoogleGenerativeAI(model="gemini-3.6-flash")
 measureModel = model.with_structured_output(AgentMorale)
+graph = StateGraph(HarveyState) 
+graph.add_node(startAgent) 
+graph.add_node(getQuery)
+graph.add_node(rewriteQuery) 
 
-print(measureModel.invoke("help me fix thing"))
+graph.add_edge(START, "getQuery") 
+graph.add_conditional_edges(
+    "getQuery", 
+    preprocessQuery, 
+    {"rewrite": "rewriteQuery", "start": "startAgent"}
+) 
+graph.add_conditional_edges(
+    "rewriteQuery", 
+    queryAuthRoute, 
+    {"start": "startAgent", "rewrite": "rewriteQuery", "end": END} 
+
+)
+graph.add_edge("startAgent", END) 
+cg = graph.compile(checkpointer=checkpointer)  
+cg.get_graph().draw_png("g.png")
+# response = cg.invoke({"messages": [HumanMessage("uhh fruti sweet pls tell idk")]}, config)
+# print(response)
