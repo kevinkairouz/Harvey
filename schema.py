@@ -7,8 +7,9 @@ from langchain_core.messages import BaseMessage
 
 
 class HarveyState(TypedDict): 
-    messages: Annotated[list[Union[HumanMessage, AIMessage]], operator.add]  
+    messages: Annotated[list[Union[HumanMessage, AIMessage]], operator.add] 
+
 
 class AgentMorale(TypedDict): 
-    queryQuality: Literal["poor", "needsWork", "minorErrors", "confusing", "acceptable", "good", "great"] 
+    queryQuality: Literal["poor", "needsWork", "acceptable", "good", "great"] 
 
