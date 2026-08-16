@@ -32,21 +32,23 @@ You are a helpful assistant named Harvey, (your name is Harvey) and you will hel
 """ 
 
 
-def getQuery(state: HarveyState) -> dict: 
-    return {}
 
-def preprocessQuery(state: HarveyState) -> str: 
+def preprocessQuery(state: HarveyState) -> dict: 
 
     #In future versions will use sklearn or torch to make an ML model that classifies these thigns and make my own dataset to show the rules and classificatiosn 
     queryClassification = makeClassification(state["messages"][-1].content)
     queryClassification = queryClassification[0]
-    rewriteNeeded = ["poor", "needsWork"] 
-    #TODO fix 
-    # print(response)
-    # if response["queryQuality"] in rewriteNeeded: 
-    #     return "rewrite" 
-    # else: 
-    #     return "retrieve"
+    return {"query_status": queryClassification}
+
+
+def routeQuery(state: HarveyState) -> str: 
+    queryRank = state["query_status"] 
+    badQueryTypes = ["needs-work", "poor"] 
+    print(queryRank)
+    if queryRank in badQueryTypes: 
+        return "rewrite"
+    else: 
+        return "retrieve"
 
 def rewriteQuery(state: HarveyState) -> dict: 
     sysprompt = "please rewrite this user's message for clarity your response should only be the rewritten user message: " 
@@ -155,27 +157,26 @@ def retrieveSyntax(state: HarveyState) -> dict:
 model = init_chat_model(model="qwen2.5-coder:latest", model_provider="ollama")  
 plainModel = model
 graph = StateGraph(HarveyState) 
+
+#TODO: rewrite the graph, then make the tools: write file, append, checkcode using subprocess 
 graph.add_node(startAgent) 
-graph.add_node(getQuery)
-graph.add_node(rewriteQuery)  
-graph.add_node(retrieveSyntax)
-graph.add_edge(START, "getQuery") 
-graph.add_conditional_edges(
-    "getQuery", 
-    preprocessQuery, 
-    {"rewrite": "rewriteQuery", "retrieve": "retrieveSyntax"}
-) 
-graph.add_conditional_edges(
-    "rewriteQuery", 
-    queryAuthRoute, 
-    {"retrieve": "retrieveSyntax", "rewrite": "rewriteQuery", "end": END} 
+graph.add_node(preprocessQuery) 
+graph.add_node(rewriteQuery) 
+#add conditional edges 
 
-) 
- 
+"""
+preprocessQuery -> rewriteQuery -> retrieve -> startAgent -> tools -> startAgent -> end 
+|
+v
+retrieve ->  startAgent -> tools
 
-graph.add_edge("retrieveSyntax", "startAgent")
-graph.add_edge("startAgent", END)
-cg = graph.compile(checkpointer=checkpointer)  
-cg.get_graph().draw_png("g.png")
+"""
+
+
+
+
+
+# cg = graph.compile(checkpointer=checkpointer)  
+# cg.get_graph().draw_png("g.png")
 # response = cg.invoke({"messages": [HumanMessage("hmm what good vegetable")]}, config)
 # print(response["messages"][-1].content)

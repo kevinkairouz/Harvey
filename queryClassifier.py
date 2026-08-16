@@ -12,10 +12,10 @@ df = pd.read_csv("data/queryquality.csv")
 
 queryClassifier = GradientBoostingClassifier(n_estimators=30)   
 
-
 df: DataFrame = df[df["queryQuality"] != "off-topic"]
+print(df.groupby("queryQuality").count())
 
-# print(df.groupby("queryQuality")["queryQuality"].count()) 
+
 
 
 X = df["query"].to_numpy() 
@@ -36,4 +36,6 @@ def makeClassification(query: str) -> str:
     transformed_query = tf.transform([query]) 
     return queryClassifier.predict(transformed_query) 
 
-
+"""For testing the func"""
+# response = makeClassification("hiii i need help")
+# print(response[0])
