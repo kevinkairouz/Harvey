@@ -4,7 +4,8 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer, CountVectorizer
 from sklearn.model_selection import train_test_split, RandomizedSearchCV, GridSearchCV
 from sklearn.metrics import f1_score, classification_report 
-from sklearn.model_selection import cross_validate
+from sklearn.model_selection import cross_validate 
+from pandas import DataFrame
 
 
 df = pd.read_csv("data/queryquality.csv")
@@ -12,7 +13,8 @@ df = pd.read_csv("data/queryquality.csv")
 queryClassifier = GradientBoostingClassifier(n_estimators=30)   
 
 
-df = df[df["queryQuality"] != "off-topic"]
+df: DataFrame = df[df["queryQuality"] != "off-topic"]
+
 # print(df.groupby("queryQuality")["queryQuality"].count()) 
 
 
