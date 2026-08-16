@@ -8,48 +8,29 @@ from langchain.embeddings import Embeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 import requests  
 from ddgs import DDGS
-
-
-
-
+# from langchain_community.document_loaders import WebBaseLoader 
+ 
 embeddings = OllamaEmbeddings(model="nomic-embed-text")
 vector_store = InMemoryVectorStore(embeddings) 
-
-
+header = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 search_engine = DDGS()
-
-urls = [] 
-
 documents: list[Document] = []
 textsplitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200, add_start_index=True) 
-
 
 def retrieve(query: str, k: int = 10) -> list[Document]: 
     responses = search_engine.text(query, max_results = k) 
     for response in responses: 
         url = response["href"] 
-        webResponse = requests.get(url)
+        webResponse = requests.get(url, headers=header)
         parser = BeautifulSoup(webResponse.text, "html.parser") 
-        doc = Document(page_content=parser.get_text()) 
+        doc = Document(page_content=parser.get_text(separator=" ", strip=True)) 
         documents.append(doc) 
     splittedDocs = textsplitter.split_documents(documents) 
     vector_store.add_documents(splittedDocs) 
     results = vector_store.similarity_search(query, k) 
     return results
-        
 
 
-
-
-# textsplitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200, add_start_index=True) 
-# splittedDocuments = textsplitter.split_documents(documents)
-# vector_store.add_documents(splittedDocuments) 
-
-
-
-# def retrieve(query: str, k: int = 5) -> list[Document]: 
-#     L = vector_store.similarity_search(query, k)
-#     return L 
 
 
 
