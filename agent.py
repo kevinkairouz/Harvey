@@ -38,7 +38,8 @@ def getQuery(state: HarveyState) -> dict:
 def preprocessQuery(state: HarveyState) -> str: 
 
     #In future versions will use sklearn or torch to make an ML model that classifies these thigns and make my own dataset to show the rules and classificatiosn 
-    response = measureModel.invoke(state["messages"]) 
+    queryClassification = makeClassification(state["messages"][-1].content)
+    queryClassification = queryClassification[0]
     rewriteNeeded = ["poor", "needsWork"] 
     print(response)
     if response["queryQuality"] in rewriteNeeded: 
@@ -152,8 +153,6 @@ def shouldGo(state: HarveyState):
 
 model = init_chat_model(model="qwen2.5-coder:latest", model_provider="ollama")  
 plainModel = model
-# measureModel = model.with_structured_output(AgentMorale) 
-# model = model.bind_tools([writeFile, appendFile])
 graph = StateGraph(HarveyState) 
 graph.add_node(startAgent) 
 graph.add_node(getQuery)
