@@ -27,5 +27,10 @@ X_test = tf.transform(X_test)
 queryClassifier.fit(X_train, Y_train) 
 
 preds = queryClassifier.predict(X_test)
-print(classification_report(Y_test, preds))
+print(classification_report(Y_test, preds)) 
+
+
+def makeClassification(query: str) -> str: 
+    npQuery = np.array([query]) 
+    return queryClassifier.predict(npQuery)
 
