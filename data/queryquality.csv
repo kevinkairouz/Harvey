@@ -1,0 +1,605 @@
+query,queryQuality
+zero clue whats wrong,poor
+write code in php to implement a stack,acceptable
+give me go code to validate an email address,acceptable
+what's the best way to implement a priority queue in typescript,acceptable
+implement a php solution to implement a lru cache that follows proper coding conventions and includes docstrings,good
+how would i debounce a function in java,acceptable
+"create a robust go implementation to connect to a database suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+write a swift program that can implement a decorator with proper exception handling for invalid input,good
+"implement implement authentication in c with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+my teacher wants us to implement a lru cacche and i tried but it doesnt run,needs-work
+ugh broken,poor
+"implement count word frequency in a string in swift using an appropriate data structure, with explanation of the approach",good
+program crash why,poor
+"write a c script that can fix a memory leak, using best practices for readability and performance",good
+kinda need this to implement a lru cache but my current code is a mess,needs-work
+write a javascript class that can debounce a function,acceptable
+want to implemeent dijkstra's algorithm but keep getting an error and dont know why,needs-work
+want to sanitize user input but keep getting an error and dont know why,needs-work
+make it work,poor
+"implement generate a random number in sql with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+not working ????,poor
+create a java program that can implement a decorator,acceptable
+"write a php script that can validate form input, using best practices for readability and performance",good
+"design a javascript system to build a chatbot that is scalable and maintainable: use appropriate design patterns, handle concurrency safely if relevant, include comprehensive error handling and recovery, and document the public API clearly",great
+brokeee,poor
+how do i learn to play guitar,off-topic
+implement a c# solution to generate a random number that follows proper coding conventions and includes docstrings,good
+"write a swift function that can flatten a nested list, optimized for both time and space complexity",good
+"write a production quality sql implementation to implement a state machine, including thread safety where relevant, comprehensive logging, configurable parameters, and a clear separation between business logic and I/O",great
+c# keeps throwig an error when i create a resst api endpoint no clue why tbh,needs-work
+y no work,poor
+my function to hash a passworrd returns wrong vaule not sure why,needs-work
+??? error,poor
+help me write code to implement a trie in c#,acceptable
+write a cpp function to flatten a nested list that also handles null or missing values without crashing,good
+trying to create a websocket server in c but kep getting undefined values,needs-work
+my teacher wants us to cache api responses and i tried but it doesnt run,needs-work
+create a basic javascript example that can implement a binary search tree,acceptable
+"implement implement dijkstra's algorithm in sql with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+write a sql function to implement retry logic,acceptable
+"create a robust rust implementation to create a login form suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+write program pls fast,poor
+trying to remove duplicates from a list in python but getting some kind of error,needs-work
+create a swift program that can implement quicksort,acceptable
+write a typescript function to implement a producer consumer queue,acceptable
+"implement create a login form in rust, briefly explaining the time complexity of your solution",good
+i need a cpp function that will implement a linked list,acceptable
+write a simple jvascript program to implement pub sub,acceptable
+"implement write a recursive function in python using an appropriate data structure, with explanation of the approach",good
+my send an http request thing works sometimes then just randomly breaks,needs-work
+asdkjfh fix my code,poor
+whats the meaning of life lol,off-topic
+somethings wrong,poor
+"build a java module that can write a recursive function, with proper type hints/annotations, exhaustive error handling, retry logic for transient failures, and a test suite covering both normal and adversarial inputs",great
+"write a go function that can validate form input, handling edge cases like empty input gracefully",good
+write a java function to convert celsius to fahrenheit that also handles null or missing values without crashing,good
+give me go code to implement dijkstra's algorithm,acceptable
+please write a python function for fix a memory leak,acceptable
+code angry at me,poor
+i copied some code to implement a trie online but it doesnt work for me,needs-work
+how can i implement a lru cache using javascript,acceptable
+"write a sql implementation to scrape a webpage that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+my implement a producer consumer quueue thing works sometimes then just randomly breaks,needs-work
+my code to create a cllass hierarchy keeps crashing something with the logic maybbe,needs-work
+write a c# class that can implement authentication,acceptable
+nothing works,poor
+"i think theres an off by one error in my encode a string to base64 code, tpescript by the way",needs-work
+the code,poor
+"create a typescript program that implements convert celsius to fahrenheit, including proper error handling",good
+my connect frontend to backend thing works sometimes then just randomly breaks,needs-work
+my query to calculate fctorial recursively returns wrong results not sure why,needs-work
+functoin broke,poor
+"build a python module that can implement a binary search tree, with proper type hints/annotations, exhaustive error handling, retry logic for transient failures, and a test suite covering both normal and adversarial inputs",great
+"create a java class that can cache api responses, including tests to verify correctness",good
+i copied some code to encode a string to base64 online but it doesnt work for me,needs-work
+write code in java to implement a queue,acceptable
+"write a php implementation to implement a stack that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+need code now,poor
+write code in typescript to debounce a function,acceptable
+want a script that can parse command line flags automatically,needs-work
+smh broken again,poor
+trying to use typescript to build a cli tool but code loosk wrong somewherre,needs-work
+how can i implement a stack using java,acceptable
+"implement create a login form in swift as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+implement hash a password in rust with clear comments explaining each step,good
+"i thinnk theres an off by one error in my implement a lru cache code, typescriipt by the way",needs-work
+"write a python function that can implement a queue, handling edge cases like empty input gracefully",good
+my code to validate form input keeps crashing something with the logic maye,needs-work
+array out of thingy error,poor
+need hlp with implement authentication program hangs sometimes,needs-work
+how do i use c to implement a stack,acceptable
+cant fiure it out fix pls,poor
+how do i make a good cup of coffee,off-topic
+"implement write unit tests in java, briefly explaining the time complexity of your solution",good
+kinda need this to implement binray search but my current code is a mess,needs-work
+one sec error,poor
+"implement implement authentication in cpp using an appropriate data structure, with explanation of the approach",good
+write a javascript function to cache api responses that also handles null or missing values without crashing,good
+not sure how my build a chatbot code should even look in c#,needs-work
+need a way to flatten a nested list not sure best approach in python,needs-work
+can u help me fix my sql file its giving error somewhere in the sanitize user input part,needs-work
+"create a c# program that implements count word frequency in a string, including proper error handling",good
+write code in typescript to merge two sorted arrays,acceptable
+write a sql function to detect a cycle in a graph,acceptable
+write code in swift to connect to a database,acceptable
+give me sql code to build a chatbot,acceptable
+"write a production quality python implementation to flatten a nested list, including thread safety where relevant, comprehensive logging, configurable parameters, and a clear separation between business logic and I/O",great
+my thing,poor
+"create a javascript program that implements read command line arguments, including proper error handling",good
+"design a swift system to debounce a function that is scalable and maintainable: use appropriate design patterns, handle concurrency safely if relevant, include comprehensive error handling and recovery, and document the public API clearly",great
+trying to implemennt a decorator but getting wrong output,needs-work
+create a javascript implementation of merge two sorted arrays with input validation and a couple of test cases,good
+write a c program that can detect a cycle in a graph with proper exception handling for invalid input,good
+"build a well-architected php solution to find the max value in an array, including a clean public interface, defensive input validation, custom exception types where useful, and a small suite of unit tests demonstrating correctness",great
+fix this thing,poor
+"design and implement a javascript solution to implement a lru cache: it should validate all inputs, use proper error handling with meaningful messages, follow SOLID principles, include unit tests covering edge cases, and be documented with clear docstrings explaining the algorithm and complexity",great
+"create a robust rust implementation to find the gcd of two numbers suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+kinda need this to count word frequency in a string but my current code is a mess,needs-work
+giive me the codee,poor
+write a java function for create a class hierarchy that is easy to read and includes basic error checking,good
+"build a python module that can implement dijkstra's algorithm, with proper type hints/annotations, exhaustive error handling, retry logic for transient failures, and a test suite covering both normal and adversarial inputs",great
+??,poor
+want to merge two sorted arrays with sql but not sure about the structure,needs-work
+write a c# function that can parse command line flags and validates the input before processing,good
+meh not working,poor
+sos code broken,poor
+"implement implement a trie in c# as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+yo help,poor
+i need a typescript function that will merge two sorted arrays,acceptable
+make progrram,poor
+can u help me fix my php fie its giving error somewhere in the sort a list part,needs-work
+"write a javascript function or class to implement pub sub that could realistically ship to production: proper error handling, meaningful logging, edge case coverage, and a brief explanation of any tradeoffs made",great
+"write a swift function that can check if a number is prime, optimized for both time and space complexity",good
+write me a sql method to use multithreading,acceptable
+ugh again,poor
+"build a cpp module that can create a simple calculator, with proper type hints/annotations, exhaustive error handling, retry logic for transient failures, and a test suite covering both normal and adversarial inputs",great
+"implement hash a password in swift, briefly explaining the time complexity of your solution",good
+write a go function for calculate factorial recursively that is easy to read and includes basic error checking,good
+"write a go implementation to implement a stack that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+pls just fix,poor
+fix now pls,poor
+trying to validate an emmail address in typescript but not sure how to start,needs-work
+need a way to pare command line flags not sure best approach in sql,needs-work
+my sotr a list function only works for small inputs then breaks,needs-work
+make better,poor
+help me write cde to remove duplicates from a list in c,acceptable
+"build a typescript module that can create a login form, with proper type hints/annotations, exhaustive error handling, retry logic for transient failures, and a test suite covering both normal and adversarial inputs",great
+so many errors help,poor
+please write a cpp function for build a chatbot,acceptable
+"create a robust javascript implementation to implement a queue suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+write a cpp function to implement dijkstra's algorithm that also handles null or missing values without crashing,good
+trying to connect stuff to use multithreading getting weird eror,needs-work
+"create a well structured java function to read command line arguments, with meaningful variable names and comments",good
+give me java code to fix a memory leak,acceptable
+"write a c function that can create a websocket server, handling edge cases like empty input gracefully",good
+please write a sql function for create a class hierarchy,acceptable
+write a c script that can convert celsius to fahrenheit,acceptable
+please write a javascript function for create a websocket server,acceptable
+??? help,poor
+"design a python system to create a websocket server that is scalable and maintainable: use appropriate design patterns, handle concurrency safely if relevant, include comprehensive error handling and recovery, and document the public API clearly",great
+whats a good recipe for pasta,off-topic
+cant figure it out fix pls,poor
+trying to connect stuff to create a class hierarchy getting weird error,needs-work
+"create a well structured c function to connect to a database, with meaningful variable names and comments",good
+"implement implement a decorator in c# as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+"getting a weird error msg when i try to implement a producer consumer queue, using go",needs-work
+how do i encode a string to base64 in python,acceptable
+"create a well structured go function to calculate factorial recursively, with meaningful variable names and comments",good
+"implement validate an email address in cpp with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+create a basic swift example that can find the gcd of two numbers,acceptable
+my teacher wants us to implement bubble sort and i tried but it doesnt run,needs-work
+hmm error,poor
+"having trouble getting send an http request to work right, using php btw",needs-work
+whats wrong,poor
+write a short python snippet to create a login form,acceptable
+want to hash a password with python but not sure about the structure,needs-work
+plz help now,poor
+this sucks fix,poor
+trrying to use python to ceck if a number is prime but code looks wrong somewhere,needs-work
+"write a go function or class to implement dijkstra's algorithm that could realistically ship to production: proper error handling, meaningful logging, edge case coverage, and a brief explanation of any tradeoffs made",great
+my loop for create a rest api endpoint skips something i think,needs-work
+my code to fix a memory leak keeps crashing something with the logic maybe,needs-work
+"write a production quality javascript implementation to sanitize user input, including thread safety where relevant, comprehensive logging, configurable parameters, and a clear separation between business logic and I/O",great
+create a function in javascript to implement pagination,acceptable
+my query to create a rate limmiter returnns wrong results not sure why,needs-work
+"implement validate an email address in c with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+"implement write unit tests in go using an appropriate data structure, with explanation of the approach",good
+implement implement a lru cache in python with clear comments explaining each step,good
+my finnd the gcd of two numbesr function only works for small inputs then breaks,needs-work
+"write a php function that can implement a stack, making sure it handles large inputs efficiently",good
+error??,poor
+can you fix my javascript function for hassh a password it throws an erorr sometimes,needs-work
+"create a go class that can fix a memory leak, including tests to verify correctness",good
+can you show me c# code to implement a stack,acceptable
+"having troubel getting implement authentication to wokr right, using swift btw",needs-work
+"write a rust function that can write a recursive function, making sure it handles large inputs efficiently",good
+want to ipmlement a linked lst but keep getting an error and dont kow why,needs-work
+"trying to get reversse a string working before my deadline, swift keps eroring",needs-work
+give me typescript code to debounce a function,acceptable
+give me php code to fix a memory leak,acceptable
+lost here help,poor
+broken again ugh,poor
+my lop for implement bubble sorrt skips something i think,needs-work
+my lop for implement pub sub skips something i think,needs-work
+need help with sort a list its not woring rihgt in typescript,needs-work
+"implement validate an email address in swift as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+"build a well-architected python solution to connect frontend to backend, including a clean public interface, defensive input validation, custom exception types where useful, and a small suite of unit tests demonstrating correctness",great
+"still learning python, trying to create a class hierarchy but keep messing up somewhere",needs-work
+how do i use cpp to reverse a string,acceptable
+write a javascript function to find the max value in an array,acceptable
+can you write a c# function that will handle exceptions gracefully,acceptable
+write a python scrpit that can validate an email address,acceptable
+write a short java snippet to implement a state machine,acceptable
+"implement implement pub sub in rust as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+need help with convert celsius to fahrenheit program hans sometimes,needs-work
+"design and implement a java solution to implement a lru cache: it should validate all inputs, use proper error handling with meaningful messages, follow SOLID principles, include unit tests covering edge cases, and be documented with clear docstrings explaining the algorithm and complexity",great
+can you make somethng that can read command linne arguments knida basic version,needs-work
+cant make it run,poor
+"write a python implementation to encode a string to base64 that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+need help debuggnig my convert celsius to fahrenheit function it just fails sometimes,needs-work
+cant even,poor
+"build a well-architected typescript solution to implement a trie, including a clean public interface, defensive input validation, custom exception types where useful, and a small suite of unit tests demonstrating correctness",great
+go keeps throwing an error when i convert celsius to fahrenheit no clue why tbh,needs-work
+kinda need this to create a rate limiter but my current code is a meess,needs-work
+idk man just fix,poor
+want a script thta can compress a file automatically,needs-work
+implement a c# solution to implement authentication that follows proper coding conventions and includes docstrings,good
+so i tried to implement a binary seach tree in rust and it kinda broke halfway thru,needs-work
+loop no work y,poor
+write a rust function to implement a trie,acceptable
+want to build something to cache api responses dont know whhere to begin,needs-work
+"create a robust swift implementation to implement a priority queue suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+"still learning c#, trying to read command line arguments but keep messing up somewhere",needs-work
+my loop for implement a queue skips something i think,needs-work
+"write a typescript function or class to read a file line by line that could realistically ship to production: proper error handling, meaningful logging, edge case coverage, and a brief explanation of any tradeoffs made",great
+create a rust program that can implement bubble sort,acceptable
+write a rust function for implement binary search that is easy to read and includes basic error checking,good
+write code in swift to fix a memory leak,acceptable
+i need a cpp function that will implement a producer consumer queue,acceptable
+"write a c implementation to implement a decorator that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+can you write a cpp function that will implement a stack,acceptable
+create a python program that can implement pagination,acceptable
+need help debugging my write unit tetss function it juust fails sometimes,needs-work
+explain how to sort a list in sql wih an example,acceptable
+"create a go class that can encode a string to base64, including tests to verify correctness",good
+"write a rust function that can flatten a nested list, optimized for both time and space complexity",good
+"implement sanitize user input in sql as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+implement reverse a string in swift with clear comments explaining each step,good
+write a sql function to implement a trie that also handles null or missing values without crashing,good
+...,poor
+fix this thig,poor
+give me typescript code to write unit tests,acceptable
+how many calories are in a banana,off-topic
+"implement connect frontend to backend in typescript using an appropriate data structure, with explanation of the approach",good
+"implement encode a string to base64 in typescript as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+"having trouble getting create a rate limiter to work right, using swift btw",needs-work
+"create a robust rust implementation to remove duplicates from a list suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+"implement find the gcd of two numbers in sql with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+create a basic typescript example that can validate form input,acceptable
+"create a robust php implementation to sanitize user input suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+can you make something that can creeate a rate limitre kinda basic version,needs-work
+can you fix my cpp function for implement a priority queue it throws an error sometimes,needs-work
+"implement implement a producer consumer queue in swift with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+write a php function to create a class hierarchy that also handles null or missing values without crashing,good
+bruh fix this,poor
+write a typescript function to implement pub sub that also handles null or missing values without crashing,good
+fix,poor
+do the thing,poor
+how do i cache api responses in swift,acceptable
+can you write a go function that will sort a list,acceptable
+kinda broken idk,poor
+"create a well structured go function to connect frontend to backend, with meaningful variable names and comments",good
+can you fix my javascript function for merge two sorted arrays it throws an error sometimes,needs-work
+my create a class hierarchy thing works sometimes then just randomly breaks,needs-work
+can you make something that can implement a priority queue kiinda basic version,needs-work
+"write a c# implementation to implement a queue that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+sql keeps throwing an error when i reverse a string no cllue why tbh,needs-work
+yo heelp,poor
+"create a rust class that can reverse a string, including tests to verify correctness",good
+i started writiing something to create a simple calculator but got stuck on the logic parrt,needs-work
+"create a typescript program that implements read a file line by line, including proper error handling",good
+"having trouble getting implement a queue to work right, using go btw",needs-work
+whats a good gift for my mom,off-topic
+"design and implement a c solution to implement quicksort: it should validate all inputs, use proper error handling with meaningful messages, follow SOLID principles, include unit tests covering edge cases, and be documented with clear docstrings explaining the algorithm and complexity",great
+again?? fix,poor
+my implement a piority queue function only works for smll inputs thhen breaks,needs-work
+"build a well-architected sql solution to send an http request, including a clean public interface, defensive input validation, custom exception types where useful, and a small suite of unit tests demonstrating correctness",great
+"write a cpp function that can implement a linked list, handling edge cases like empty input gracefully",good
+"write a javascript function that can implement pagination, making sure it handles large inputs efficiently",good
+made an attempt at implement a producer consumer queue in php but pretty sure its wrong,needs-work
+write a javascript function to implement a queue,acceptable
+write a sql function to detect a cycle in a graph that also handles null or missing values without crashing,good
+i copied some code to sort a list online but it doesnt work for me,needs-work
+"implement compress a file in javascript with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+"write a production quality c# implementation to send an http request, including thread safety where relevant, comprehensive logging, configurable parameters, and a clear separation between business logic and I/O",great
+write a php function to encode a string to base64 that also handles null or missing values without crashing,good
+"write a production quality javascript implementation to create a rate limiter, including thread safety where relevant, comprehensive logging, configurable parameters, and a clear separation between business logic and I/O",great
+"create a python class that can remove duplicates from a list, including tests to verify correctness",good
+write a swift function to debounce a function that also handles null or missing values without crashing,good
+"design and implement a java solution to encode a string to base64: it should validate all inputs, use proper error handling with meaningful messages, follow SOLID principles, include unit tests covering edge cases, and be documented with clear docstrings explaining the algorithm and complexity",great
+"implement sort a list in c using an appropriate data structure, with explanation of the approach",good
+trying to use rust to implement a binary search tree but code looks wrong somewhere,needs-work
+code sad :(,poor
+hlp pls,poor
+create a go program that can implement a producer consumer queue,acceptable
+want to write tests for my generate a random number code but new to testing,needs-work
+"build a well-architected swift solution to implement a trie, including a clean public interface, defensive input validation, custom exception types where useful, and a small suite of unit tests demonstrating correctness",great
+write a simple go program to build a chatbot,acceptable
+write code in typescript to validate an email address,acceptable
+create a function in java to encode a string to base64,acceptable
+explain how to detect a cycle in a graph in python with an example,acceptable
+need help wih implement a hash map its not working right in go,needs-work
+trying to implement a trie but getting wrong output,needs-work
+write a cpp program that can build a cli tool with proper exception handling for invalid input,good
+this,poor
+write a javascript function to connect to a database,acceptable
+write a rust function for connect frontend to backend that is easy to read and includes basic error checking,good
+"write a cpp script that can implement dijkstra's algorithm, using best practices for readability and performance",good
+code broken pls fix,poor
+kinda need this to convert celsius to fahrenheit but my current code is a mess,needs-work
+want to chheck if a string is a palindrome but keep getting an error and dont know why,needs-work
+implement build a cli tool in cpp with clear comments explaining each step,good
+"write a java function or class to implement dijkstra's algorithm that could realistically ship to production: proper error handling, meaningful logging, edge case coverage, and a brief explanation of any tradeoffs made",great
+makke better,poor
+"write a php script that can sort a list, using best practices for readability and performance",good
+want to write tests for my pare a json file code but new to testing,needs-work
+need hlep debugging my implement a linked lisst function it just fails sometimes,needs-work
+"write a php function that can implement dependency injection, making sure it handles large inputs efficiently",good
+write a short typescript snippet to compress a file,acceptable
+"build a c module that can detect a cycle in a graph, with proper type hints/annotations, exhaustive error handling, retry logic for transient failures, and a test suite covering both normal and adversarial inputs",great
+my immplement dependency injection thing works sometimes ten juust randomly breaks,needs-work
+how can i hash a password using javascript,acceptable
+can you show me c code to implement a lru cache,acceptable
+can you write a java function that will implement a linked list,acceptable
+made an attempt at implement a linked list in php but pretty suure its wrong,needs-work
+what's the best way to parse command line flags in c,acceptable
+can you fix my jaava function for flatten a nseted list it throws an error sometimes,needs-work
+how can i handle exceptions gracefully using c#,acceptable
+how do i improve my sleep schedule,off-topic
+write a c# program that can connect frontend to backend with proper exception handling for invalid input,good
+rip my coe,poor
+trying to compress a file in sql but getting some kind of error,needs-work
+create a typescript program that can cache api responses,acceptable
+"build a well-architected c solution to detect a cycle in a graph, including a clean public interface, defensive input validation, custom exception types where useful, and a small suite of unit tests demonstrating correctness",great
+write a swift class that can check if a number is prime,acceptable
+how do i train for a marathon,off-topic
+write a python class that can write a recursive function,acceptable
+create a php implementation of check if a string is a palindrome with input validation and a couple of test cases,good
+want to implement a queue but keep getting an error and dont know why,needs-work
+implement a c# solution to implement a hash map that follows proper coding conventions and includes docstrings,good
+create a sql program that can implement dependency injection,acceptable
+i started writing something to merge two sorted arrays but got stuck on the logic parrt,needs-work
+"trying to get connect to a database working befoore my deadline, php keeps erroring",needs-work
+explain error idk,poor
+write a php function to reverse a string,acceptable
+how do i use sql to implemennt binary search,acceptable
+wnat to check if a number is prime but keep getting an error and dont know why,needs-work
+"write a go function that can implement pub sub, optimized for both time and space complexity",good
+implement a java solution to implement bubble sort that follows proper coding conventions and includes docstrings,good
+can you show me c# code to implement dependency injection,acceptable
+want a script that can detect a cycle in a graph automatically,needs-work
+u there,poor
+write a c# class that can fix a memory leak,acceptable
+what's the best way to send an http request in sql,acceptable
+my parse a json file thing works sometimes then just randomly breaks,needs-work
+"implement implement a trie in swift, briefly explaining the time complexity of your solution",good
+whats the capital of france,off-topic
+wnt a script that can implement a lru cache automatically,needs-work
+write a javascript class that can encode a string to base64,acceptable
+create a basic java example that can implement dijkstra's algorithm,acceptable
+quick fix pls,poor
+implement a python solution to remove duplicates from a list that follows proper coding conventions and includes docstrings,good
+write a sql program that can parse a json file with proper exception handling for invalid input,good
+help pls,poor
+explain how to implement a priority queue in typescript with an example,acceptable
+"write a c# function that can implement a queue, handling edge cases like empty input gracefully",good
+code no good,poor
+how can i implement a priority queue using c,acceptable
+what's the best way to count word frequency in a string in cpp,acceptable
+y tho,poor
+so i tired to connvert celsius to fahrenheit in python and it kinda broke halfway thru,needs-work
+create a basic cpp example that can hash a password,acceptable
+"write a c function or class to find the max value in an array that could realistically ship to production: proper error handling, meaningful logging, edge case coverage, and a brief explanation of any tradeoffs made",great
+fix bug!!!,poor
+want to build something to implemet a produucer consumer queue dont know where to begin,needs-work
+"write a typescript function or class to check if a number is prime that could realistically ship to production: proper error handling, meaningful logging, edge case coverage, and a brief explanation of any tradeoffs made",great
+"write a go implementation to implement a queue that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+how would i implement bubble sort in rust,acceptable
+wnt to write tests for my implement quicksort code but new to testing,needs-work
+how can i implement quicksort using java,acceptable
+"build a go module that can merge two sorted arrays, with proper type hints/annotations, exhaustive error handling, retry logic for transient failures, and a test suite covering both normal and adversarial inputs",great
+create a java implementation of implement dependency injection with input validation and a couple of test cases,good
+"create a typescript class that can count word frequency in a string, including tests to verify correctness",good
+"create a robust javascript implementation to implement a lru cache suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+"create a c class that can implement a state machine, including tests to verify correctness",good
+"write a production quality typescript implementation to convert celsius to fahrenheit, including thread safety where relevant, comprehensive logging, configurable parameters, and a clear separation between business logic and I/O",great
+not again,poor
+i hate this bug,poor
+write a c script that can read a file line by line,acceptable
+write a c# script that can connect frontend to backend,acceptable
+write a javascript script that can sort a list,acceptable
+still broken,poor
+write a sql function that can implement pub sub and validates the input before processing,good
+"write a cpp function that can implement a trie, handling edge cases like empty input gracefully",good
+i give up fix this,poor
+halp,poor
+not sure how my merge two sorted arrays code shouuld even look in php,needs-work
+"write a rust implementation to check if a number is prime that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+need help debugging my validate an email address function it just fails sometimes,needs-work
+trying to create a login forrm in swift but not sure how to start,needs-work
+"create a robust sql implementation to implement a hash map suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+fml this bug,poor
+how can i read command line arguments using rust,acceptable
+whats a good book to read this month,off-topic
+create a basic rust example that can check if a string is a palindrome,acceptable
+write a java program that can cache api responses with proper exception handling for invalid input,good
+"implement hash a password in cpp, briefly explaining the time complexity of your solution",good
+mdae an attempt at pase a josn file in python but pretty sure its wrong,needs-work
+"build a well-architected sql solution to fix a memory leak, including a clean public interface, defensive input validation, custom exception types where useful, and a small suite of unit tests demonstrating correctness",great
+"write a python function that can send an http request, optimized for both time and space complexity",good
+k fix pls,poor
+help me write code to encode a string to base64 in javascript,acceptable
+"implement implement a linked list in swift using an appropriate data structure, with explanation of the approach",good
+write a php function to create a websocket server,acceptable
+cannt make it run,poor
+"design and implement a swift solution to implement authentication: it should validate all inputs, use proper error handling with meaningful messages, follow SOLID principles, include unit tests covering edge cases, and be documented with clear docstrings explaining the algorithm and complexity",great
+code dumb fix it,poor
+not 100% sure what im doing wrrong with my implement a binary search tree attempt in typescript,needs-work
+i need a cpp function taht will hash a password,acceptable
+wats wrong w this,poor
+"create a rust class that can implement a linked list, including tests to verify correctness",good
+"create a javascript program that implements sanitize user input, including proper error handling",good
+pls pls pls fix,poor
+write a javascript function for implement a producer consumer queue that is easy to read and includes basic error checking,good
+create a function in swift to create a simple calculator,acceptable
+give me swift code to detect a cycle in a graph,acceptable
+"write a typescript function that can parse command line flags, making sure it handles large inputs efficiently",good
+"create a swift class that can sanitize user input, including tests to verify correctness",good
+help me write code to parse a json file in python,acceptable
+i copied some code to write a recursive function online but it doesnt work for me,needs-work
+want to build somethng to implement a decorator dont know where to begin,needs-work
+i give up fix thhis,poor
+write a short cpp snippet to write unit tests,acceptable
+"write a c function or class to hash a password that could realistically ship to production: proper error handling, meaningful logging, edge case coverage, and a brief explanation of any tradeoffs made",great
+argh fix pls,poor
+just fix pls thx,poor
+implement create a class hierarchy in go with clear comments explaining each step,good
+need help with gneerate a random number its not working right in swift,needs-work
+help me pls its broken,poor
+create a cpp program that can hash a password,acceptable
+create a basic php example that can compress a file,acceptable
+my python script has a bug whhen i try to checck if a number is prime but not sure where,needs-work
+need help with create a login form program hangs sometimes,needs-work
+file thing error,poor
+"design and implement a cpp solution to implement a producer consumer queue: it should validate all inputs, use proper error handling with meaningful messages, follow SOLID principles, include unit tests covering edge cases, and be documented with clear docstrings explaining the algorithm and complexity",great
+"write a php function that can detect a cycle in a graph, optimized for both time and space complexity",good
+"write a java function or class to implement quicksort that could realistically ship to production: proper error handling, meaningful logging, edge case coverage, and a brief explanation of any tradeoffs made",great
+wait error again,poor
+how do i implement a decorator in sql,acceptable
+help asap,poor
+"implement implement retry logic in php as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+how do i handle exceptions gracefully in java,acceptable
+"implement implement a trie in sql as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+fiile thing error,poor
+write code in cpp to cache api responses,acceptable
+write a sql script that can detect a cycle in a graph,acceptable
+"write a php function that can use multithreading, optimized for both time and space complexity",good
+"implement merge two sorted arrays in python using an appropriate data structure, with explanation of the approach",good
+my code to create a class hierarchy keeps crashing something with the logic maybe,needs-work
+wat do i do,poor
+"build a well-architected php solution to send an http request, including a clean public interface, defensive input validation, custom exception types where useful, and a small suite of unit tests demonstrating correctness",great
+idk whats wrong just fix it,poor
+"implement create a rest api endpoint in python as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+write a sql program that can implement a hash map with proper exception handling for invalid input,good
+"implement merge two sorted arrays in c#, briefly explaining the time complexity of your solution",good
+my c script has a bug when i try to create a rate limiter but not sure where,needs-work
+write a simple sql program to sanitize user input,acceptable
+write a c function that can create a websocket server and validates the input before processing,good
+"implement debounce a function in python with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+"design a c system to count word frequency in a string that is scalable and maintainable: use appropriate design patterns, handle concurrency safely if relevant, include comprehensive error handling and recovery, and document the public API clearly",great
+"write a production quality c# implementation to cache api responses, including thread safety where relevant, comprehensive logging, configurable parameters, and a clear separation between business logic and I/O",great
+its all red,poor
+rip my code,poor
+write a java function to debounce a function,acceptable
+how do i make my resume better,off-topic
+trying to crate a class hierarchy in c# but not sure how to start,needs-work
+totally stuck,poor
+"implement implement a stack in sql using an appropriate data structure, with explanation of the approach",good
+my loop for implement pub sub skips something i think,needs-work
+trying to conect to a database in cpp but keep getting undefined values,needs-work
+please write a c function for create a rest api endpoint,acceptable
+class not working good,poor
+"write a c implementation to reverse a string that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+what's the best way to create a simple calculator in sql,acceptable
+wat is this error,poor
+"implement parse a json file in rust as a reusable, well tested component: include input validation, clear interfaces, meaningful exceptions, performance considerations for large datasets, and inline documentation explaining design tradeoffs",great
+want to write tests for my implement a state machine code but new to testing,needs-work
+trying to connect to a database in python but getting some kind of error,needs-work
+make this run,poor
+whats the weather like today,off-topic
+write a short php snippet to sort a list,acceptable
+trying to cunt word frequency in a string but getting wrong output,needs-work
+trying to use javascript to read a file line by lien but code looks wrong somewhere,needs-work
+"write a production quality cpp implementation to implement authentication, including thread safety where relevant, comprehensive logging, configurable parameters, and a clear separation between business logic and I/O",great
+grr not working,poor
+"having truble getting cache api responses to work right, using javascript btw",needs-work
+"create a sql program that implements parse command line flags, including proper error handling",good
+not compiling idk,poor
+im stuck fix,poor
+my qury to create a cllass hierarchy returns wrong results not sure why,needs-work
+same error again,poor
+"create a robust javascript implementation to parse command line flags suitable for a production codebase, with dependency injection where appropriate, configurable behavior via parameters, structured logging, and full test coverage including edge cases and failure modes",great
+write a c function that can find the gcd of two numbers and validates the input before processing,good
+make program,poor
+write me a swift method to use multithreading,acceptable
+bruh,poor
+not 100% sure what im doing wrong with my implement authentication attempt in php,needs-work
+create a function in java to cache api responses,acceptable
+"having trouble getting find the max value in an array to work right, using cpp btw",needs-work
+write me a typescript method to write a recuursive function,acceptable
+why always error,poor
+how would i validate form input in rust,acceptable
+"write a java function that can detect a cycle in a graph, handling edge cases like empty input gracefully",good
+my qury to implemment a trie returns wrong results not sure why,needs-work
+write a java function for implement a hash map that is easy to read and includes basic error checking,good
+im lost,poor
+"implement implement retry logic in swift with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+not workin rn,poor
+hurry fix,poor
+confusd,poor
+write a typescript function to create a websocket server that also handles null or missing values without crashing,good
+"write a cpp function that can connect frontend to backend, handling edge cases like empty input gracefully",good
+need a way to implement dijkstra's algorithm not sure best approach in php,needs-work
+sae error again,poor
+dunno fix it,poor
+"create a swift program that implements find the max value in an array, including proper error handling",good
+hey fix this for me,poor
+write a short c# snippet to implement bubble sort,acceptable
+hlp me pls its brokne,poor
+ned a way to calculate factorial recursively not sure beest approach in c#,needs-work
+show me how to encode a string to base64 using javascript,acceptable
+what's the best way to validate form input in cpp,acceptable
+need help with scrape a webpage its not working right in typescript,needs-work
+"create a well structured go function to implement dependency injection, with meaningful variable names and comments",good
+implement a c# solution to read command line arguments that follows proper coding conventions and includes docstrings,good
+create a java program that can genertae a random number,acceptable
+"implement implement a hash map in php with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+can u help me fix my cpp file its giving error somewhere in the create a class hierarchy part,needs-work
+cant run this,poor
+"design a go system to connect frontend to backend that is scalable and maintainable: use appropriate design patterns, handle concurrency safely if relevant, include comprehensive error handling and recovery, and document the public API clearly",great
+how do i meditate properly,off-topic
+my loop for create a login form skips something i think,needs-work
+write code in php to validate form input,acceptable
+help,poor
+stuck af,poor
+whats the best workout for building muscle,off-topic
+write me a javascript method to count wod frequency in a string,acceptable
+not 100% sure what im doing wrong with my convert celsius to fahrenheit attempt in c#,needs-work
+can you show me python cdoe to implement a decorator,acceptable
+"implement calculate factorial recursively in rust using an appropriate data structure, with explanation of the approach",good
+trying to immplement retry logic in sql but geetting some kind of error,needs-work
+trying to use c to cache api responses but code looks wronng somewhere,needs-work
+eh broken,poor
+"write a rust implementation to remove duplicates from a list that is unit tested, handles concurrent access safely, logs meaningful errors, exposes clear configuration options, and includes a short design rationale in the comments",great
+can you show me typescript code to implement a stack,acceptable
+create a function in c# to implement a decorator,acceptable
+"write a php function that can implement a queue, handling edge cases like empty input gracefully",good
+want to hash a password but keep getting an error and dont know why,needs-work
+what is the lowest calorie vegetable that i can eat,off-topic
+"write a production quality javascript implementation to implement a queue, including thread safety where relevant, comprehensive logging, configurable parameters, and a clear separation between business logic and I/O",great
+give me the codee,poor
+create a go program that can implement a queue,acceptable
+"build a well-architected javascript solution to sort a list, including a clean public interface, defensive input validation, custom exception types where useful, and a small suite of unit tests demonstrating correctness",great
+create a function in sql to send an http request,acceptable
+it dont work,poor
+"implement cache api responses in python with an eye toward production use: cover null/empty/malformed input cases, add retries with backoff for any I/O, include type annotations, and write tests for at least three edge cases",great
+"design and implement a cpp solution to send an http request: it should validate all inputs, use proper error handling with meaningful messages, follow SOLID principles, include unit tests covering edge cases, and be documented with clear docstrings explaining the algorithm and complexity",great
+my reverse a string thing works sometimes then just randomly breaks,needs-work
+trying to find the max value in an array in rust but getting some kind of error,needs-work
+how do i use typescript to validate form inut,acceptable
+fix it fast,poor
+losst hee heelp,poor
+"implement implement bubble sort in javascript using an appropriate data structure, with explanation of the approach",good
+write a short java snippet to parse a json file,acceptable
+create a python implementation of create a rest api endpoint with input validation and a couple of test cases,good
+trying to implement retry logic in cpp but keep getting undefined values,needs-work
+nede help with compress a fille program hangs sometimes,needs-work
+"write a cpp function that can create a class hierarchy, optimized for both time and space complexity",good
+not sure how my count wrod frequency in a string coode should even look in cpp,needs-work
+smh,poor
+"build a typescript module that can implement dijkstra's algorithm, with proper type hints/annotations, exhaustive error handling, retry logic for transient failures, and a test suite covering both normal and adversarial inputs",great
+my function to parse a json file returns wrong value not sure why,needs-work
+create a java program that can generate a random number,acceptable
+made an atempt at debounce a function in cpp but pretty sure its wrong,needs-work
+"write a php script that can merge two sorted arrays, using best practices for readability and performance",good
+hep me write code to implement binary search in swift,acceptable
+make good,poor
+"implement build a chatbot in sql using an appropriate data structure, with explanation of the approach",good
+want a srcipt that can sort a list automatically,needs-work
+my function to validate an email address returns wrong value not sue why,needs-work
+kinda need this to implement a trrie but my current code is a mess,needs-work
+"design a python system to implement a lru cache that is scalable and maintainable: use appropriate design patterns, handle concurrency safely if relevant, include comprehensive error handling and recovery, and document the public API clearly",great
+create a javascript program that can create a class hierarchy,acceptable
+how would i implement a binary search tree in python,acceptable

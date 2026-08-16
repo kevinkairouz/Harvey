@@ -37,7 +37,6 @@ def getQuery(state: HarveyState) -> dict:
 def preprocessQuery(state: HarveyState) -> str: 
 
     #In future versions will use sklearn or torch to make an ML model that classifies these thigns and make my own dataset to show the rules and classificatiosn 
-    #for Harvey 1.0 we will use google gemini for classifying
     response = measureModel.invoke(state["messages"]) 
     rewriteNeeded = ["poor", "needsWork"] 
     print(response)
@@ -132,7 +131,7 @@ def retrieveSyntax(state: HarveyState) -> dict:
     data += userQuery  
     query = plainModel.invoke(data)
 
-    documents = retrieve(query.content, 5) 
+    documents = retrieve(query.content, 3) 
     for doc in documents: 
         information += doc.page_content
 
@@ -141,6 +140,7 @@ def retrieveSyntax(state: HarveyState) -> dict:
 
 
 def shouldGo(state: HarveyState): 
+    ...
 
 
 
@@ -149,10 +149,10 @@ def shouldGo(state: HarveyState):
 
 
 
-model = init_chat_model(model="llama3.1", model_provider="ollama")  
+model = init_chat_model(model="qwen2.5-coder:latest", model_provider="ollama")  
 plainModel = model
-measureModel = model.with_structured_output(AgentMorale) 
-model = model.bind_tools([writeFile, appendFile])
+# measureModel = model.with_structured_output(AgentMorale) 
+# model = model.bind_tools([writeFile, appendFile])
 graph = StateGraph(HarveyState) 
 graph.add_node(startAgent) 
 graph.add_node(getQuery)
@@ -176,5 +176,5 @@ graph.add_edge("retrieveSyntax", "startAgent")
 graph.add_edge("startAgent", END)
 cg = graph.compile(checkpointer=checkpointer)  
 cg.get_graph().draw_png("g.png")
-# response = cg.invoke({"messages": [HumanMessage("create a hello world program in python")]}, config)
-# print(response)
+response = cg.invoke({"messages": [HumanMessage("hmm what good vegetable")]}, config)
+print(response["messages"][-1].content)
