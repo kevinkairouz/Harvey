@@ -11,4 +11,8 @@ we only do it twice to limit the number of llm calls in the workflow
 
 IDEA: OPTIONAL for the future
 something that could be interesting is making a subgraph for the api where it is just sending 
-code back it will be a LITE version of the graph that the BaseModel uses
+code back it will be a LITE version of the graph that the BaseModel uses 
+
+
+Lite Version of graph gets no query re-writing and goes straight to retrieve syntax and providng the code snippet to copy 
+

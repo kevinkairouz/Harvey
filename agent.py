@@ -41,11 +41,12 @@ def preprocessQuery(state: HarveyState) -> str:
     queryClassification = makeClassification(state["messages"][-1].content)
     queryClassification = queryClassification[0]
     rewriteNeeded = ["poor", "needsWork"] 
-    print(response)
-    if response["queryQuality"] in rewriteNeeded: 
-        return "rewrite" 
-    else: 
-        return "retrieve"
+    #TODO fix 
+    # print(response)
+    # if response["queryQuality"] in rewriteNeeded: 
+    #     return "rewrite" 
+    # else: 
+    #     return "retrieve"
 
 def rewriteQuery(state: HarveyState) -> dict: 
     sysprompt = "please rewrite this user's message for clarity your response should only be the rewritten user message: " 
@@ -141,8 +142,8 @@ def retrieveSyntax(state: HarveyState) -> dict:
     return {"messages": [HumanMessage(information)]}
 
 
-def shouldGo(state: HarveyState): 
-    ...
+# @tool 
+# def checkCode
 
 
 
@@ -176,5 +177,5 @@ graph.add_edge("retrieveSyntax", "startAgent")
 graph.add_edge("startAgent", END)
 cg = graph.compile(checkpointer=checkpointer)  
 cg.get_graph().draw_png("g.png")
-response = cg.invoke({"messages": [HumanMessage("hmm what good vegetable")]}, config)
-print(response["messages"][-1].content)
+# response = cg.invoke({"messages": [HumanMessage("hmm what good vegetable")]}, config)
+# print(response["messages"][-1].content)
