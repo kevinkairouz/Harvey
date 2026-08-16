@@ -10,6 +10,3 @@ class HarveyState(TypedDict):
     messages: Annotated[list[Union[HumanMessage, AIMessage]], operator.add] 
 
 
-# class AgentMorale(TypedDict): 
-#     queryQuality: Literal["poor", "needsWork", "acceptable", "good", "great"] 
-
