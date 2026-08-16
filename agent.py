@@ -15,7 +15,8 @@ from langchain_core.documents import Document
 from RAG.syntaxRAG import retrieve 
 from langgraph.checkpoint.memory import InMemorySaver 
 import uuid
-from langchain_google_genai import ChatGoogleGenerativeAI 
+from langchain_google_genai import ChatGoogleGenerativeAI  
+from queryClassifier import makeClassification
 
 #help 
 import subprocess
