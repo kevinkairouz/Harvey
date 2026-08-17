@@ -1,12 +1,10 @@
-1: Implement the tools writeFile, appendFile, retrieveSyntax X 
-2: create a retriever Node where we are going to invoke the LLM 2 times  X
-the first time is to ask for query based on the user's message  
+1: rewrite the graph and then implement the tools and make sure that retrieal as a part of start node 
+- we can have it be state["message"] + found information "this will help you" 
+(saves invoking the model multiple times) 
 
-when we get the query we will automatically use default parameter to get 
-the best match of 5 searches using retrieve function and then invoke the model the 
-second time in order for it to pick up the new information when coding 
-
-we only do it twice to limit the number of llm calls in the workflow
+2: implement tools writing file only as this is beta and it goes back to startAgent and then after goes to end 
+ 
+3: after create a TUI 
 
 
 IDEA: OPTIONAL for the future
