@@ -1,7 +1,6 @@
 from langchain.messages import HumanMessage, AIMessage 
 # from langchain_core.messages import BaseMessage, AIMessage, HumanMessage
 from langchain.chat_models import init_chat_model 
-from schema import HarveyState, AgentMorale
 from langchain.tools import tool 
 from langgraph.prebuilt import ToolNode  
 from langgraph.graph import START, END, StateGraph 
@@ -16,7 +15,8 @@ from RAG.syntaxRAG import retrieve
 from langgraph.checkpoint.memory import InMemorySaver 
 import uuid
 from langchain_google_genai import ChatGoogleGenerativeAI  
-from queryClassifier import makeClassification
+from queryClassifier import makeClassification 
+from schema import HarveyState
 
 #help 
 import subprocess
@@ -34,8 +34,6 @@ You are a helpful assistant named Harvey, (your name is Harvey) and you will hel
 
 
 def preprocessQuery(state: HarveyState) -> dict: 
-
-    #In future versions will use sklearn or torch to make an ML model that classifies these thigns and make my own dataset to show the rules and classificatiosn 
     queryClassification = makeClassification(state["messages"][-1].content)
     queryClassification = queryClassification[0]
     return {"query_status": queryClassification}
@@ -44,7 +42,7 @@ def preprocessQuery(state: HarveyState) -> dict:
 def routeQuery(state: HarveyState) -> str: 
     queryRank = state["query_status"] 
     badQueryTypes = ["needs-work", "poor"] 
-    print(queryRank)
+    # print(queryRank)
     if queryRank in badQueryTypes: 
         return "rewrite"
     else: 
@@ -144,9 +142,23 @@ def retrieveSyntax(state: HarveyState) -> dict:
     return {"messages": [HumanMessage(information)]}
 
 
-# @tool 
-# def checkCode
+@tool 
+def compileCode(command: str) -> str: 
+    #TODO: finish the function for if there status code is 1
+    """
+    Compiles the code in the terminal to check if the code runs 
 
+    Args: 
+    - command: str (the command that should be exexcuted in the terminal)  
+
+    Returns: 
+    Returns an message where the error is returned 
+    """ 
+    terminalResponse = subprocess.run(command, capture_output=True, text=True) 
+    if terminalResponse.returncode == 0: 
+        return f"The code has compiled successfuly"
+    else: 
+        ...
 
 
 
@@ -158,11 +170,33 @@ model = init_chat_model(model="qwen2.5-coder:latest", model_provider="ollama")
 plainModel = model
 graph = StateGraph(HarveyState) 
 
-#TODO: rewrite the graph, then make the tools: write file, append, checkcode using subprocess 
+#TODO: rewrite the graph X 
+# then make the tools: write file, append, checkcode using subprocess 
 graph.add_node(startAgent) 
 graph.add_node(preprocessQuery) 
 graph.add_node(rewriteQuery) 
-#add conditional edges 
+graph.add_node(retrieveSyntax) 
+
+
+graph.add_edge(START, "preprocessQuery")
+graph.add_conditional_edges(
+    "preprocessQuery", 
+    routeQuery, 
+    {"rewrite": "rewriteQuery", "retrieve": "retrieveSyntax"}
+
+) 
+graph.add_conditional_edges(
+    "rewriteQuery", 
+    queryAuthRoute, 
+    {"retrieve": "retrieveSyntax", "rewrite": "rewriteQuery", "end": END}
+
+) 
+
+graph.add_edge("retrieveSyntax", "startAgent") 
+graph.add_edge("startAgent", END) 
+
+app = graph.compile() 
+app.get_graph().draw_png("g.png")
 
 """
 preprocessQuery -> rewriteQuery -> retrieve -> startAgent -> tools -> startAgent -> end 

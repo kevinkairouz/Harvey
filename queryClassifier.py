@@ -13,7 +13,7 @@ df = pd.read_csv("data/queryquality.csv")
 queryClassifier = GradientBoostingClassifier(n_estimators=30)   
 
 df: DataFrame = df[df["queryQuality"] != "off-topic"]
-print(df.groupby("queryQuality").count())
+# print(df.groupby("queryQuality").count())
 
 
 
