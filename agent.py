@@ -60,7 +60,8 @@ def rewriteQuery(state: HarveyState) -> dict:
 
 def queryAuthRoute(state: HarveyState) -> str:
     newQuery = state.get("messages")[-1].content
-    humanDecision = input(f"Is this recomended query ok to use (y/n only): {newQuery}")
+    humanDecision = input(f"Is this recomended query ok to use (y/n only): {newQuery} ") 
+    humanDecision = humanDecision.strip(" ")
     if humanDecision == "y": 
         return "retrieve"
     elif humanDecision == "n": 
@@ -75,12 +76,13 @@ def startAgent(state: HarveyState) -> dict:
     return {"messages": [response]} 
 
 
-# def shouldContinue(state: HarveyState) -> str: 
-#     lastMessage = state["messages"][-1] 
-#     if not lastMessage.tool_calls: 
-#         return "end"
-#     else: 
-#         return "tool"
+def shouldContinue(state: HarveyState) -> str: 
+    if state["messages"][-1].tool_calls: 
+        return "tool" 
+    else: 
+        return "end"
+    
+
 
 
 @tool 
@@ -129,12 +131,12 @@ def retrieveSyntax(state: HarveyState) -> dict:
     fSuccessfully retreived the following information {information}
     """ 
     information = "Keep this information in mind as this is useful for you to know "
-    data = "create a web-search query to assist with the following request " 
+    data = "create a web-search query to retrieve information regarding the following user-request: " 
     userQuery = state["messages"][-1].content 
     data += userQuery  
     query = plainModel.invoke(data)
 
-    documents = retrieve(query.content, 3) 
+    documents = retrieve(query.content, 5) 
     for doc in documents: 
         information += doc.page_content
 
@@ -144,9 +146,9 @@ def retrieveSyntax(state: HarveyState) -> dict:
 
 @tool 
 def compileCode(command: str) -> str: 
-    #TODO: finish the function for if there status code is 1
     """
-    Compiles the code in the terminal to check if the code runs 
+    Compiles the code in the terminal to check if the code runs  
+    consider it checking the code and this is mandatory to use with every task related to coding
 
     Args: 
     - command: str (the command that should be exexcuted in the terminal)  
@@ -158,24 +160,26 @@ def compileCode(command: str) -> str:
     if terminalResponse.returncode == 0: 
         return f"The code has compiled successfuly"
     else: 
-        ...
+        return f"There was an error when compiling the code: {terminalResponse.stderr}"
 
 
 
 
 
+model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
+plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama")
+graph = StateGraph(HarveyState)  
+toolsNode = ToolNode([compileCode, appendFile, writeFile], name="toolsNode", messages_key="messages") 
 
-
-model = init_chat_model(model="qwen2.5-coder:latest", model_provider="ollama")  
-plainModel = model
-graph = StateGraph(HarveyState) 
 
 #TODO: rewrite the graph X 
-# then make the tools: write file, append, checkcode using subprocess 
+# then make the tools: write file, append, checkcode using subprocess X
 graph.add_node(startAgent) 
 graph.add_node(preprocessQuery) 
 graph.add_node(rewriteQuery) 
 graph.add_node(retrieveSyntax) 
+graph.add_node(toolsNode) 
+
 
 
 graph.add_edge(START, "preprocessQuery")
@@ -190,27 +194,19 @@ graph.add_conditional_edges(
     queryAuthRoute, 
     {"retrieve": "retrieveSyntax", "rewrite": "rewriteQuery", "end": END}
 
-) 
+)  
+
 
 graph.add_edge("retrieveSyntax", "startAgent") 
-graph.add_edge("startAgent", END) 
+graph.add_conditional_edges("startAgent", shouldContinue, {"tool": "toolsNode", "end": END})
+graph.add_edge("toolsNode", "startAgent")
 
-app = graph.compile() 
+
+app = graph.compile(checkpointer) 
 app.get_graph().draw_png("g.png")
 
-"""
-preprocessQuery -> rewriteQuery -> retrieve -> startAgent -> tools -> startAgent -> end 
-|
-v
-retrieve ->  startAgent -> tools
-
-"""
+response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in cpp")]}, config)
+print(response)
 
 
 
-
-
-# cg = graph.compile(checkpointer=checkpointer)  
-# cg.get_graph().draw_png("g.png")
-# response = cg.invoke({"messages": [HumanMessage("hmm what good vegetable")]}, config)
-# print(response["messages"][-1].content)

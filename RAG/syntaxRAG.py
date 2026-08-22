@@ -17,8 +17,8 @@ search_engine = DDGS()
 documents: list[Document] = []
 textsplitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200, add_start_index=True) 
 
-def retrieve(query: str, k: int = 10) -> list[Document]: 
-    responses = search_engine.text(query, max_results = k) 
+def retrieve(query: str, k: int) -> list[Document]: 
+    responses = search_engine.text(query, max_results = 15) 
     for response in responses: 
         url = response["href"] 
         webResponse = requests.get(url, headers=header)
@@ -28,7 +28,8 @@ def retrieve(query: str, k: int = 10) -> list[Document]:
     splittedDocs = textsplitter.split_documents(documents) 
     vector_store.add_documents(splittedDocs) 
     results = vector_store.similarity_search(query, k) 
-    return results
+    return results 
+
 
 
 

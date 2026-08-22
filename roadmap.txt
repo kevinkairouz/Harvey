@@ -1,9 +1,3 @@
-1: rewrite the graph and then implement the tools and make sure that retrieal as a part of start node 
-- we can have it be state["message"] + found information "this will help you" 
-(saves invoking the model multiple times) 
-
-2: implement tools writing file only as this is beta and it goes back to startAgent and then after goes to end 
- 
 3: after create a TUI 
 
 
