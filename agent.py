@@ -163,7 +163,8 @@ def compileCode(command: str) -> str:
         return f"There was an error when compiling the code: {terminalResponse.stderr}"
 
 
-def evaluateNode(state: HarveyState)
+def evaluateNode(state: HarveyState): 
+    ...
 
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
