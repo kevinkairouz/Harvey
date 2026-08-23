@@ -163,7 +163,7 @@ def compileCode(command: str) -> str:
         return f"There was an error when compiling the code: {terminalResponse.stderr}"
 
 
-
+def evaluateNode(state: HarveyState)
 
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
@@ -172,8 +172,7 @@ graph = StateGraph(HarveyState)
 toolsNode = ToolNode([compileCode, appendFile, writeFile], name="toolsNode", messages_key="messages") 
 
 
-#TODO: rewrite the graph X 
-# then make the tools: write file, append, checkcode using subprocess X
+
 graph.add_node(startAgent) 
 graph.add_node(preprocessQuery) 
 graph.add_node(rewriteQuery) 

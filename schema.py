@@ -8,5 +8,7 @@ from langchain_core.messages import BaseMessage
 class HarveyState(TypedDict): 
     messages: Annotated[list[Union[HumanMessage, AIMessage]], operator.add] 
     query_status: str 
+    current_message: HumanMessage 
+     
 
 
