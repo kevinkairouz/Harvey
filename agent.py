@@ -16,7 +16,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 import uuid
 from langchain_google_genai import ChatGoogleGenerativeAI  
 from queryClassifier import makeClassification 
-from schema import HarveyState
+from schema import HarveyState 
+from schema import qualityFormat
 
 #help 
 import subprocess
@@ -141,7 +142,7 @@ def retrieveSyntax(state: HarveyState) -> dict:
         information += doc.page_content
 
     response = plainModel.invoke([HumanMessage(information)])
-    return {"messages": [HumanMessage(information)]}
+    return {"retrieved_info": information}
 
 
 @tool 
@@ -163,7 +164,7 @@ def compileCode(command: str) -> str:
         return f"There was an error when compiling the code: {terminalResponse.stderr}"
 
 
-def evaluateNode(state: HarveyState): 
+def evaluateNode(state: HarveyState) -> int:  
     ...
 
 
@@ -203,10 +204,10 @@ graph.add_edge("toolsNode", "startAgent")
 
 
 app = graph.compile(checkpointer) 
-app.get_graph().draw_png("g.png")
+# app.get_graph().draw_png("g.png")
 
-response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in cpp")]}, config)
-print(response)
+# response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in cpp")]}, config)
+# print(response)
 
 
 
