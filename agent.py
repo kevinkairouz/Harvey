@@ -156,7 +156,7 @@ def compileCode(command: str) -> str:
     - command: str (the command that should be exexcuted in the terminal)  
 
     Returns: 
-    Returns an message where the error is returned 
+    - message where the error is returned 
     """ 
     terminalResponse = subprocess.run(command, capture_output=True, text=True) 
     if terminalResponse.returncode == 0: 
@@ -170,8 +170,15 @@ def evaluateNode(state: HarveyState) -> HarveyState:
     userPrompt = HumanMessage(content=prompt)
     retrievedQuality = evaluationModel.invoke(userPrompt) 
     print(retrievedQuality.retrieved_info_quality)
-    {"retrieved_info_quality": retrievedQuality.retrieved_info_quality}
+    return {"retrieved_info_quality": retrievedQuality.retrieved_info_quality} 
 
+
+def confidenceRouter(state: HarveyState) -> str: 
+    if state["retrieved_info_quality"] > 70: 
+        return "end" 
+    else: 
+        return "retrieve"
+    
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
 plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
@@ -202,14 +209,18 @@ graph.add_conditional_edges(
     queryAuthRoute, 
     {"retrieve": "retrieveSyntax", "rewrite": "rewriteQuery", "end": END}
 
-)  
+) 
 
 
 graph.add_edge("retrieveSyntax", "startAgent") 
 graph.add_conditional_edges("startAgent", shouldContinue, {"tool": "toolsNode", "eval": "evaluateNode"})
 graph.add_edge("toolsNode", "startAgent") 
-graph.add_edge("evaluateNode", END)
-
+graph.add_conditional_edges(
+    "evaluateNode", 
+    confidenceRouter, 
+    {"end": END, "retrieve": "retrieveSyntax"}
+    
+)
 
 app = graph.compile(checkpointer) 
 app.get_graph().draw_png("g.png")
