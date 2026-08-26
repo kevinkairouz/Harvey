@@ -4,9 +4,12 @@ import sqlite3 as sql
 """
 Rewrite the database and make the schema as follows 
 
-create table harveyChats(chatid int primary key, harveyResponse text, )
-
-
+create table harveyChats(
+chatid int primary key auto_increment, 
+harveyResponse text, 
+user_query text, 
+retrievedInfo text, 
+mitigation float or int)
 """
 
 query = """
