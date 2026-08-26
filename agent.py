@@ -82,7 +82,7 @@ def shouldContinue(state: HarveyState) -> str:
     if state["messages"][-1].tool_calls: 
         return "tool" 
     else: 
-        return "end"
+        return "eval"
     
 
 
@@ -168,9 +168,9 @@ def compileCode(command: str) -> str:
 def evaluateNode(state: HarveyState) -> HarveyState: 
     prompt = f"Rate the usefulness of the following information with respect to the current task: {state['retrieved_info']}" 
     userPrompt = HumanMessage(content=prompt)
-    retrievedQuality = evaluationModel.invoke(userPrompt)
+    retrievedQuality = evaluationModel.invoke(userPrompt) 
+    print(retrievedQuality.retrieved_info_quality)
     {"retrieved_info_quality": retrievedQuality.retrieved_info_quality}
-    ...
 
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
@@ -185,7 +185,8 @@ graph.add_node(startAgent)
 graph.add_node(preprocessQuery) 
 graph.add_node(rewriteQuery) 
 graph.add_node(retrieveSyntax) 
-graph.add_node(toolsNode) 
+graph.add_node(toolsNode)  
+graph.add_node(evaluateNode)
 
 
 
@@ -205,12 +206,13 @@ graph.add_conditional_edges(
 
 
 graph.add_edge("retrieveSyntax", "startAgent") 
-graph.add_conditional_edges("startAgent", shouldContinue, {"tool": "toolsNode", "end": END})
-graph.add_edge("toolsNode", "startAgent")
+graph.add_conditional_edges("startAgent", shouldContinue, {"tool": "toolsNode", "eval": "evaluateNode"})
+graph.add_edge("toolsNode", "startAgent") 
+graph.add_edge("evaluateNode", END)
 
 
 app = graph.compile(checkpointer) 
-# app.get_graph().draw_png("g.png")
+app.get_graph().draw_png("g.png")
 
 # response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in cpp")]}, config)
 # print(response)

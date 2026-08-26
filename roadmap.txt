@@ -1,4 +1,11 @@
-3: after create a TUI 
+1: Create an evaluation node to evluate usefull/effectivness of the retrieval X 
+2: Look into making a conditional edge that if we dont reach a certain threshold we go back to retrieval 
+to get new and more infomation OPTIONAL  
+
+
+
+
+3: create a TUI with perplexity 
 
 
 IDEA: OPTIONAL for the future
