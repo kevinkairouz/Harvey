@@ -1,4 +1,13 @@
-import sqlite3 as sql 
+import sqlite3 as sql  
+
+#TODO 
+"""
+Rewrite the database and make the schema as follows 
+
+create table harveyChats(chatid int primary key, harveyResponse text, )
+
+
+"""
 
 query = """
     create table if not exists queries(chat_id int AUTO_INCREMENT primary key, harveyResponse text, userQuery text)
