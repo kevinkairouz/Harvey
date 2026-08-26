@@ -14,7 +14,7 @@ class HarveyState(TypedDict):
 
 class qualityFormat(BaseModel): 
     retrieved_info_quality: int = Field(description="A score from 1-100 to rate the usefulness of the retrieved information") 
-    retrieved_info: str
+    
     
     
 

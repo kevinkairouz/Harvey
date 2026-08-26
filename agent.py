@@ -18,6 +18,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from queryClassifier import makeClassification 
 from schema import HarveyState 
 from schema import qualityFormat
+from schema import BaseModel
 
 #help 
 import subprocess
@@ -164,12 +165,17 @@ def compileCode(command: str) -> str:
         return f"There was an error when compiling the code: {terminalResponse.stderr}"
 
 
-def evaluateNode(state: HarveyState) -> int:  
+def evaluateNode(state: HarveyState) -> HarveyState: 
+    prompt = f"Rate the usefulness of the following information with respect to the current task: {state['retrieved_info']}" 
+    userPrompt = HumanMessage(content=prompt)
+    retrievedQuality = evaluationModel.invoke(userPrompt)
+    {"retrieved_info_quality": retrievedQuality.retrieved_info_quality}
     ...
 
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
-plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama")
+plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
+evaluationModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(qualityFormat)
 graph = StateGraph(HarveyState)  
 toolsNode = ToolNode([compileCode, appendFile, writeFile], name="toolsNode", messages_key="messages") 
 
