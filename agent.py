@@ -20,8 +20,10 @@ from schema import HarveyState
 from schema import qualityFormat
 from schema import BaseModel
 
-#help 
 import subprocess
+
+#TODO: create a db node for sqlite3
+
 
 load_dotenv()
 config = {"configurable": {"thread_id": "123"}} 
@@ -48,7 +50,8 @@ def routeQuery(state: HarveyState) -> str:
     if queryRank in badQueryTypes: 
         return "rewrite"
     else: 
-        return "retrieve"
+        return "retrieve" 
+
 
 def rewriteQuery(state: HarveyState) -> dict: 
     sysprompt = "please rewrite this user's message for clarity your response should only be the rewritten user message: " 

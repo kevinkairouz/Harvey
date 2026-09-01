@@ -1,11 +1,13 @@
-1: Create an evaluation node to evluate usefull/effectivness of the retrieval X 
-2: Look into making a conditional edge that if we dont reach a certain threshold we go back to retrieval 
-to get new and more infomation OPTIONAL  
+1: make db node to put data in the db 
+2: OPTIONAL idea that the application will have two versions 
+- performance mode (uses my api running on my server best for low-end computers)  
+- local mode (installs model and runs it on the persons computer)
 
 
 
 
-3: create a TUI with perplexity 
+3: create a TUI with textual 
+4: make an API for a subgraph of the agent for people to call to and get code from 
 
 
 IDEA: OPTIONAL for the future
@@ -15,3 +17,4 @@ code back it will be a LITE version of the graph that the BaseModel uses
 
 Lite Version of graph gets no query re-writing and goes straight to retrieve syntax and providng the code snippet to copy 
 
+5: make it into a web app for fun using html css js react + our api  
