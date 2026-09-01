@@ -185,7 +185,11 @@ def confidenceRouter(state: HarveyState) -> str:
 
 
 #TODO: make the sql node here it goes startAgent -> db -> tools -> shouldContinue
-    
+#or the node can be after evaluation it does a full round trip around the graph 
+
+
+def databaseAction(state: HarveyState) -> str | None: 
+    ...    
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
 plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
