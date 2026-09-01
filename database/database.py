@@ -14,11 +14,11 @@ def fetchRecords(query: str) -> list[tuple[int, str, str, str, float]]:
     return res
 
 
-def insertRecord(harveyResponse: str, userQuery: str, retrievedInfo: str, helpfulness: float) -> bool: 
-    data = (harveyResponse, userQuery)
+def insertRecord(harveyResponse: str, userQuery: str, retrievedInfo: str, helpfulness: float) -> DatabaseResponse: 
+    data = (harveyResponse, userQuery, retrievedInfo, helpfulness)
     cursor.execute("insert into queries values (?, ?, ?, ?)", data) 
     conn.commit() 
-    return True 
+    return DatabaseResponse(actionSuccess=True)
 
 
 
