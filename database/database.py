@@ -1,5 +1,5 @@
 import sqlite3 as sql  
-
+from dbresponse import DatabaseResponse
 
  
 
@@ -16,7 +16,7 @@ def fetchRecords(query: str) -> list[tuple[int, str, str, str, float]]:
 
 def insertRecord(harveyResponse: str, userQuery: str, retrievedInfo: str, helpfulness: float) -> bool: 
     data = (harveyResponse, userQuery)
-    cursor.execute("insert into queries values (?, ?, ?, )", data) 
+    cursor.execute("insert into queries values (?, ?, ?, ?)", data) 
     conn.commit() 
     return True 
 
