@@ -181,6 +181,10 @@ def confidenceRouter(state: HarveyState) -> str:
         return "end" 
     else: 
         return "retrieve"
+
+
+
+#TODO: make the sql node here it goes startAgent -> db -> tools -> shouldContinue
     
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
