@@ -1,6 +1,6 @@
 import sqlite3 as sql  
-from dbresponse import DatabaseResponse
-
+# from dbresponse import DatabaseResponse
+from database.dbresponse import DatabaseResponse
  
 
 conn = sql.connect("chats.db")

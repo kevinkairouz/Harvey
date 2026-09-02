@@ -7,7 +7,8 @@ from langchain_ollama import OllamaEmbeddings
 from langchain.embeddings import Embeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 import requests  
-from ddgs import DDGS
+from ddgs import DDGS 
+from RAG.ragtype import WebSearch
 # from langchain_community.document_loaders import WebBaseLoader 
  
 embeddings = OllamaEmbeddings(model="nomic-embed-text")
@@ -17,8 +18,8 @@ search_engine = DDGS()
 documents: list[Document] = []
 textsplitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200, add_start_index=True) 
 
-def retrieve(query: str, k: int) -> list[Document]: 
-    responses = search_engine.text(query, max_results = 15) 
+def retrieve(query: str) -> list[Document]: 
+    responses = search_engine.text(query) 
     for response in responses: 
         url = response["href"] 
         webResponse = requests.get(url, headers=header)
@@ -27,7 +28,7 @@ def retrieve(query: str, k: int) -> list[Document]:
         documents.append(doc) 
     splittedDocs = textsplitter.split_documents(documents) 
     vector_store.add_documents(splittedDocs) 
-    results = vector_store.similarity_search(query, k) 
+    results = vector_store.similarity_search(query, 3) 
     return results 
 
 

@@ -5,20 +5,21 @@ from langchain.tools import tool
 from langgraph.prebuilt import ToolNode  
 from langgraph.graph import START, END, StateGraph 
 from dotenv import load_dotenv 
-from database.database import fetchRecords, insertRecord 
+from database.database import fetchRecords, insertRecord  
+from database.dbresponse import DatabaseResponse
 from langchain_ollama import OllamaEmbeddings
-from langchain_core.vectorstores import InMemoryVectorStore 
+from langchain_core.vectorstores import InMemoryVectorStore # vectorDB class that takes an embeddings
 from langchain_core.documents import Document 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_core.documents import Document 
 from RAG.syntaxRAG import retrieve 
-from langgraph.checkpoint.memory import InMemorySaver 
+from langgraph.checkpoint.memory import InMemorySaver #fir short term memory
 import uuid
 from langchain_google_genai import ChatGoogleGenerativeAI  
 from queryClassifier import makeClassification 
 from schema import HarveyState 
 from schema import qualityFormat
-from schema import BaseModel
+from schema import BaseModel 
+from RAG.ragtype import WebSearch
 
 import subprocess
 
@@ -78,7 +79,7 @@ def queryAuthRoute(state: HarveyState) -> str:
     
 def startAgent(state: HarveyState) -> dict: 
     response = model.invoke(state["messages"][-5:]) 
-    return {"messages": [response]} 
+    return {"messages": [response], "current_harvey_response": response.content} 
 
 
 def shouldContinue(state: HarveyState) -> str: 
@@ -135,14 +136,14 @@ def retrieveSyntax(state: HarveyState) -> dict:
     Return type:  
     fSuccessfully retreived the following information {information}
     """ 
-    information = "Keep this information in mind as this is useful for you to know "
-    data = "create a web-search query to retrieve information regarding the following user-request: " 
+    information = "Retrieved the following information to help complete the task at hand:  "
     userQuery = state["messages"][-1].content 
-    data += userQuery  
-    query = plainModel.invoke(data)
+    data = f"create a search query to retrieve information from search engine regarding the following user-request: {userQuery}" 
+    # data += userQuery  
+    query = searchQueryModel.invoke(data)
 
-    documents = retrieve(query.content, 5) 
-    for doc in documents: 
+    documents = retrieve(query["search_query"]) 
+    for doc in documents:
         information += doc.page_content
 
     response = plainModel.invoke([HumanMessage(information)])
@@ -171,7 +172,7 @@ def compileCode(command: str) -> str:
 def evaluateNode(state: HarveyState) -> HarveyState: 
     prompt = f"Rate the usefulness of the following information with respect to the current task: {state['retrieved_info']}" 
     userPrompt = HumanMessage(content=prompt)
-    retrievedQuality = evaluationModel.invoke(userPrompt) 
+    retrievedQuality = evaluationModel.invoke([userPrompt]) 
     print(retrievedQuality.retrieved_info_quality)
     return {"retrieved_info_quality": retrievedQuality.retrieved_info_quality} 
 
@@ -188,12 +189,14 @@ def confidenceRouter(state: HarveyState) -> str:
 #or the node can be after evaluation it does a full round trip around the graph 
 
 
-def databaseAction(state: HarveyState) -> str | None: 
-    ...    
+# def databaseAction(state: HarveyState) -> str | None: 
+#     userQuery = state["current_harvey_response"] 
+#     ...    
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
 plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
 evaluationModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(qualityFormat)
+searchQueryModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(WebSearch)
 graph = StateGraph(HarveyState)  
 toolsNode = ToolNode([compileCode, appendFile, writeFile], name="toolsNode", messages_key="messages") 
 
@@ -236,8 +239,8 @@ graph.add_conditional_edges(
 app = graph.compile(checkpointer) 
 app.get_graph().draw_png("g.png")
 
-# response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in cpp")]}, config)
-# print(response)
+response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in cpp")]}, config)
+print(response)
 
 
 
