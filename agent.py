@@ -196,6 +196,7 @@ def databaseAction(state: HarveyState) -> str | None:
     harveyResponse = state["current_harvey_response"] 
     retrievedInfo = state["retrieved_info"] 
     helpfulness = state["retrieved_info_quality"] 
+    transactionResult = insertRecord(harveyResponse, userQuery, retrievedInfo, helpfulness)
 
      
 

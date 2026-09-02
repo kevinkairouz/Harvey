@@ -4,7 +4,7 @@
 - local mode (installs model and runs it on the persons computer)
 
 
-
+OPTIONAL IDEA - LIVE RAG (using seleium for automation and live searching and going to other pages + simialrity search or cosine simialirity)
 
 3: create a TUI with textual 
 4: make an API for a subgraph of the agent for people to call to and get code from 
