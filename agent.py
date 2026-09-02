@@ -184,24 +184,26 @@ def confidenceRouter(state: HarveyState) -> str:
     else: 
         return "retrieve"
 
+#TODO: add db action as a node and add routeDb action as the conditional edge and figure out 
+# if routeDB goes to the start or the End and use the retry policy 
+# - also implement retry policy to the ddg node in case some error happens
+"""Inserts into the DB and gives us a transaction result either being true it worked or false something happened"""
 def databaseAction(state: HarveyState) -> dict: 
     #Add retry policy into this node it will have 3 retries and also add a retry policy for the ddg search
-    """Inserts into DB"""
     userQuery = state["current_message"].content 
     harveyResponse = state["current_harvey_response"] 
     retrievedInfo = state["retrieved_info"] 
     helpfulness = state["retrieved_info_quality"] 
     transactionResult = insertRecord(harveyResponse, userQuery, retrievedInfo, helpfulness) 
     return {"databaseTransaction": transactionResult.actionSuccess}
-    """If not good we dont go to tools we start at the start to try again"""
 
-     
+"""Routes the DB transaction result and if good we go to tools if not we either go to the end or we give retrypolicy"""
 def routeDatabaseAction(state: HarveyState) -> str: 
     if state["databaseTransaction"]: 
         return "tools" 
     else: 
-        return "end"
-    ...
+        return "startAgent"
+
 
 @tool
 def checkPreviousChats(query: str) -> str: 
