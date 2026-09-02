@@ -184,30 +184,34 @@ def confidenceRouter(state: HarveyState) -> str:
     else: 
         return "retrieve"
 
-
-
-#TODO: make the sql node here it goes startAgent -> db -> tools -> shouldContinue
-#or the node can be after evaluation it does a full round trip around the graph 
-
-
-def databaseAction(state: HarveyState) -> str | None:
+def databaseAction(state: HarveyState) -> dict: 
+    #Add retry policy into this node it will have 3 retries and also add a retry policy for the ddg search
     """Inserts into DB"""
     userQuery = state["current_message"].content 
     harveyResponse = state["current_harvey_response"] 
     retrievedInfo = state["retrieved_info"] 
     helpfulness = state["retrieved_info_quality"] 
-    transactionResult = insertRecord(harveyResponse, userQuery, retrievedInfo, helpfulness)
+    transactionResult = insertRecord(harveyResponse, userQuery, retrievedInfo, helpfulness) 
+    return {"databaseTransaction": transactionResult.actionSuccess}
+    """If not good we dont go to tools we start at the start to try again"""
 
      
-
-
+def routeDatabaseAction(state: HarveyState) -> str: 
+    if state["databaseTransaction"]: 
+        return "tools" 
+    else: 
+        return "end"
     ...
 
 @tool
-def checkPreviousChats(query: str) -> Any:
+def checkPreviousChats(query: str) -> str: 
+    results = fetchRecords(query) 
+
     """Write the description of tool here"""
     ...
 
+#TODO: make the sql node here it goes startAgent -> db -> tools -> shouldContinue
+#or the node can be after evaluation it does a full round trip around the graph 
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
 plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 

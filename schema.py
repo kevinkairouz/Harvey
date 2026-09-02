@@ -12,6 +12,7 @@ class HarveyState(TypedDict):
     retrieved_info: str 
     retrieved_info_quality: float 
     current_harvey_response: str 
+    databaseTransaction: bool 
 
 class qualityFormat(BaseModel): 
     retrieved_info_quality: float = Field(description="A score from 1.0-100.0 to rate the usefulness of the retrieved information with respect to mitigating hallucination") 
