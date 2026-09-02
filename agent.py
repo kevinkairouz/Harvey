@@ -19,7 +19,8 @@ from queryClassifier import makeClassification
 from schema import HarveyState 
 from schema import qualityFormat
 from schema import BaseModel 
-from RAG.ragtype import WebSearch
+from RAG.ragtype import WebSearch 
+from typing import Any
 
 import subprocess
 
@@ -189,9 +190,23 @@ def confidenceRouter(state: HarveyState) -> str:
 #or the node can be after evaluation it does a full round trip around the graph 
 
 
-# def databaseAction(state: HarveyState) -> str | None: 
-#     userQuery = state["current_harvey_response"] 
-#     ...    
+def databaseAction(state: HarveyState) -> str | None:
+    """Inserts into DB"""
+    userQuery = state["current_message"].content 
+    harveyResponse = state["current_harvey_response"] 
+    retrievedInfo = state["retrieved_info"] 
+    helpfulness = state["retrieved_info_quality"] 
+
+     
+
+
+    ...
+
+@tool
+def checkPreviousChats(query: str) -> Any:
+    """Write the description of tool here"""
+    ...
+
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
 plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
