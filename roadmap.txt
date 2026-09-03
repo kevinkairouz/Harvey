@@ -1,4 +1,5 @@
-1: make db node to put data in the db X
+1: work on TUI in the
+
 2: OPTIONAL idea that the application will have two versions 
 - performance mode (uses my api running on my server best for low-end computers)  
 - local mode (installs model and runs it on the persons computer)

@@ -1,2 +1,4 @@
-from agent import getResponse 
-import time 
+import uuid
+
+id = uuid.uuid4()
+print(id) 

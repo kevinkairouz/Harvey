@@ -6,8 +6,8 @@ from langchain.tools import tool
 from langgraph.prebuilt import ToolNode  
 from langgraph.graph import START, END, StateGraph 
 from dotenv import load_dotenv 
-from database.database import fetchRecords, insertRecord  
-from database.dbresponse import DatabaseResponse
+# from database.database import fetchRecords, insertRecord  
+# from database.dbresponse import DatabaseResponse
 from langchain_ollama import OllamaEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore # vectorDB class that takes an embeddings
 from langchain_core.documents import Document 
@@ -23,10 +23,9 @@ from schema import BaseModel
 from RAG.ragtype import WebSearch 
 from typing import Any 
 import time
-import subprocess
-
-#TODO: create a db node for sqlite3
-
+import subprocess 
+import sqlite3 as sql  
+import uuid
 
 load_dotenv()
 config = {"configurable": {"thread_id": "123"}} 
@@ -38,6 +37,17 @@ prompt = """
 You are a helpful assistant named Harvey, (your name is Harvey) and you will help write code for us and debug our code show your work step by step and explain your process
 """ 
 
+def isCodingRelated(state: HarveyState) -> dict: 
+    """Make another model in sklearn to see if it is coding-related 
+    this is used to add guardrails
+
+    and then add it to the state the result and then routing where if it is coding related 
+    we go to pre-process query and else then we jump straight to end with a message saying 
+    the task is not coding related therefore we cannot help you, and we can make that the AI message by filling that
+    in the state and we can have where we fill that as a node itself that jumps to end
+    
+    """
+    ...
 
 
 def preprocessQuery(state: HarveyState) -> dict: 
@@ -140,8 +150,7 @@ def retrieveSyntax(state: HarveyState) -> dict:
     """ 
     information = "Retrieved the following information to help complete the task at hand:  "
     userQuery = state["messages"][-1].content 
-    data = f"create a search query to retrieve information from search engine regarding the following user-request: {userQuery}" 
-    # data += userQuery  
+    data = f"create a simple search query to retrieve information from search engine regarding the following user-request: {userQuery}" 
     query = searchQueryModel.invoke(data)
 
     documents = retrieve(query["search_query"]) 
@@ -185,26 +194,55 @@ def confidenceRouter(state: HarveyState) -> str:
     else: 
         return "retrieve"
 
-#TODO: add db action as a node and add routeDb action as the conditional edge and figure out 
-# if routeDB goes to the start or the End and use the retry policy 
-# - also implement retry policy to the ddg node in case some error happens
-"""Inserts into the DB and gives us a transaction result either being true it worked or false something happened"""
+
 def saveChatData(state: HarveyState) -> dict: 
-    #Add retry policy into this node it will have 3 retries and also add a retry policy for the ddg search
+    createQuery = """
+    create table if not exists harveyChats(
+        chat_id text primary key, 
+        harveyResponse text, 
+        user_query text,
+        retrieved_Info text, 
+        infoHelpfulness float
+    )
+    """ 
+    chat_id = uuid.uuid4().int 
+    chat_id = str(chat_id) 
     userQuery = state["current_message"].content 
     harveyResponse = state["current_harvey_response"] 
     retrievedInfo = state["retrieved_info"] 
     helpfulness = state["retrieved_info_quality"] 
-    transactionResult = insertRecord(harveyResponse, userQuery, retrievedInfo, helpfulness) 
-    return {"databaseTransaction": transactionResult.actionSuccess}
+    data = (chat_id, harveyResponse, userQuery, retrievedInfo, helpfulness)
+    conn = sql.connect("harvey.db")
+    cursor = conn.cursor() 
+    cursor.execute(createQuery) 
+    cursor.execute("insert into harveyChats values (?, ?, ?, ?, ?)", data) 
+    conn.commit()
+    return {"databaseTransaction": True}
 
 
 # @tool
-# def checkPreviousChats(query: str) -> str: 
-#     results = fetchRecords(query) 
+# def checkPreviousChats(query: str) -> Any:
+#     """Queries the Database for previous chats
+    
+#     SCHEMA OF harveyChats table: 
+#         harveyResponse: text, 
+#         user_query text, 
+#         retrieved_Info text, 
+#         infoHelpfulness float
 
-#     """Write the description of tool here"""
-#     ...
+#     Args: 
+#     - query (SQL query for Database)
+
+#     Return: 
+#     - String f'You have queried the harveyChats table and the query has retrieved the following results {records}'
+    
+#     """
+#     conn = sql.connect("harvey.db")
+#     cursor = conn.cursor() 
+#     cursor.execute(query) 
+#     results = cursor.fetchall() 
+#     return f"You have successfully queried harveyChats table and retrieved the following results {results}"
+
 
 
 
@@ -217,10 +255,10 @@ toolsNode = ToolNode([compileCode, appendFile, writeFile], name="toolsNode", mes
 
 
 
-graph.add_node(startAgent) 
+graph.add_node(startAgent, retry_policy=RetryPolicy(max_attempts=3, initial_interval=1.0)) 
 graph.add_node(preprocessQuery) 
 graph.add_node(rewriteQuery) 
-graph.add_node(retrieveSyntax, retry_policy=RetryPolicy(max_attempts=3, initial_interval=1.0)) 
+graph.add_node(retrieveSyntax) 
 graph.add_node(toolsNode)  
 graph.add_node(evaluateNode) 
 graph.add_node(saveChatData)
@@ -257,10 +295,10 @@ app = graph.compile(checkpointer)
 app.get_graph().draw_png("g.png")
 
 
-def getResponse(): 
-    response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in cpp")]}, config)
-    print(response)
-    return 
+response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in C")], "current_message": HumanMessage("write a hello world program for me please in cpp")}, config)
+print(response)
+    
+
 
 
 
