@@ -1,5 +1,6 @@
 from langchain.messages import HumanMessage, AIMessage 
-# from langchain_core.messages import BaseMessage, AIMessage, HumanMessage
+from langchain_core.messages import BaseMessage, AIMessage, HumanMessage
+from langgraph.types import RetryPolicy
 from langchain.chat_models import init_chat_model 
 from langchain.tools import tool 
 from langgraph.prebuilt import ToolNode  
@@ -20,8 +21,8 @@ from schema import HarveyState
 from schema import qualityFormat
 from schema import BaseModel 
 from RAG.ragtype import WebSearch 
-from typing import Any
-
+from typing import Any 
+import time
 import subprocess
 
 #TODO: create a db node for sqlite3
@@ -180,7 +181,7 @@ def evaluateNode(state: HarveyState) -> HarveyState:
 
 def confidenceRouter(state: HarveyState) -> str: 
     if state["retrieved_info_quality"] > 70: 
-        return "end" 
+        return "save" 
     else: 
         return "retrieve"
 
@@ -188,7 +189,7 @@ def confidenceRouter(state: HarveyState) -> str:
 # if routeDB goes to the start or the End and use the retry policy 
 # - also implement retry policy to the ddg node in case some error happens
 """Inserts into the DB and gives us a transaction result either being true it worked or false something happened"""
-def databaseAction(state: HarveyState) -> dict: 
+def saveChatData(state: HarveyState) -> dict: 
     #Add retry policy into this node it will have 3 retries and also add a retry policy for the ddg search
     userQuery = state["current_message"].content 
     harveyResponse = state["current_harvey_response"] 
@@ -197,23 +198,15 @@ def databaseAction(state: HarveyState) -> dict:
     transactionResult = insertRecord(harveyResponse, userQuery, retrievedInfo, helpfulness) 
     return {"databaseTransaction": transactionResult.actionSuccess}
 
-"""Routes the DB transaction result and if good we go to tools if not we either go to the end or we give retrypolicy"""
-def routeDatabaseAction(state: HarveyState) -> str: 
-    if state["databaseTransaction"]: 
-        return "tools" 
-    else: 
-        return "startAgent"
+
+# @tool
+# def checkPreviousChats(query: str) -> str: 
+#     results = fetchRecords(query) 
+
+#     """Write the description of tool here"""
+#     ...
 
 
-@tool
-def checkPreviousChats(query: str) -> str: 
-    results = fetchRecords(query) 
-
-    """Write the description of tool here"""
-    ...
-
-#TODO: make the sql node here it goes startAgent -> db -> tools -> shouldContinue
-#or the node can be after evaluation it does a full round trip around the graph 
 
 model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
 plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
@@ -227,10 +220,10 @@ toolsNode = ToolNode([compileCode, appendFile, writeFile], name="toolsNode", mes
 graph.add_node(startAgent) 
 graph.add_node(preprocessQuery) 
 graph.add_node(rewriteQuery) 
-graph.add_node(retrieveSyntax) 
+graph.add_node(retrieveSyntax, retry_policy=RetryPolicy(max_attempts=3, initial_interval=1.0)) 
 graph.add_node(toolsNode)  
-graph.add_node(evaluateNode)
-
+graph.add_node(evaluateNode) 
+graph.add_node(saveChatData)
 
 
 graph.add_edge(START, "preprocessQuery")
@@ -248,21 +241,26 @@ graph.add_conditional_edges(
 ) 
 
 
-graph.add_edge("retrieveSyntax", "startAgent") 
+graph.add_edge("retrieveSyntax", "startAgent")  
+
 graph.add_conditional_edges("startAgent", shouldContinue, {"tool": "toolsNode", "eval": "evaluateNode"})
 graph.add_edge("toolsNode", "startAgent") 
 graph.add_conditional_edges(
     "evaluateNode", 
     confidenceRouter, 
-    {"end": END, "retrieve": "retrieveSyntax"}
+    {"save": "saveChatData", "retrieve": "retrieveSyntax"}
     
-)
+) 
+graph.add_edge("saveChatData", END)
 
 app = graph.compile(checkpointer) 
 app.get_graph().draw_png("g.png")
 
-response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in cpp")]}, config)
-print(response)
+
+def getResponse(): 
+    response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in cpp")]}, config)
+    print(response)
+    return 
 
 
 
