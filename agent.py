@@ -294,9 +294,9 @@ graph.add_edge("saveChatData", END)
 app = graph.compile(checkpointer) 
 app.get_graph().draw_png("g.png")
 
-
-response = app.invoke({"messages": [HumanMessage("write a hello world program for me please in C")], "current_message": HumanMessage("write a hello world program for me please in cpp")}, config)
-print(response)
+def getResponse(query: str):
+    response = app.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query)}, config)
+    return response
     
 
 
