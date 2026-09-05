@@ -232,38 +232,38 @@ def saveChatData(state: HarveyState) -> dict:
     return {"databaseTransaction": True}
 
 
-# @tool
-# def checkPreviousChats(query: str) -> Any:
-#     """Queries the Database for previous chats
+@tool
+def checkPreviousChats(query: str) -> str:
+    """Queries the Database for previous chats
     
-#     SCHEMA OF harveyChats table: 
-#         harveyResponse: text, 
-#         user_query text, 
-#         retrieved_Info text, 
-#         infoHelpfulness float
+    SCHEMA OF harveyChats table: 
+        harveyResponse: text, 
+        user_query text, 
+        retrieved_Info text, 
+        infoHelpfulness float
 
-#     Args: 
-#     - query (SQL query for Database)
+    Args: 
+    - query (SQL query for Database)
 
-#     Return: 
-#     - String f'You have queried the harveyChats table and the query has retrieved the following results {records}'
+    Return: 
+    - String f'You have queried the harveyChats table and the query has retrieved the following results {records}'
     
-#     """
-#     conn = sql.connect("harvey.db")
-#     cursor = conn.cursor() 
-#     cursor.execute(query) 
-#     results = cursor.fetchall() 
-#     return f"You have successfully queried harveyChats table and retrieved the following results {results}"
+    """
+    conn = sql.connect("harvey.db")
+    cursor = conn.cursor() 
+    cursor.execute(query) 
+    results = cursor.fetchall() 
+    return f"You have successfully queried harveyChats table and retrieved the following results {results}"
 
 
 
 
-model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile])  
+model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile, checkPreviousChats])  
 plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
 evaluationModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(qualityFormat)
 searchQueryModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(WebSearch)
 graph = StateGraph(HarveyState)  
-toolsNode = ToolNode([compileCode, appendFile, writeFile], name="toolsNode", messages_key="messages") 
+toolsNode = ToolNode([compileCode, appendFile, writeFile, checkPreviousChats], name="toolsNode", messages_key="messages") 
 
 
 graph.add_node(isCodingRelated) 
