@@ -51,7 +51,16 @@ def isCodingRelated(state: HarveyState) -> dict:
     ...
 
 def routeCodingRelated(state: HarveyState) -> str: 
-    if state[]
+    if state["codingRelated"]: 
+        return "preprocess" 
+     
+    return "offtopicNode" 
+
+
+def offtopic(state: HarveyState) -> dict:
+    """This node has direct edge to end"""
+    otm = "Sorry I cannot help you with this task..."
+    return {"current_harvey_response": otm, "messages": otm}
 
 def preprocessQuery(state: HarveyState) -> dict: 
     queryClassification = makeClassification(state["messages"][-1].content)
@@ -257,7 +266,8 @@ graph = StateGraph(HarveyState)
 toolsNode = ToolNode([compileCode, appendFile, writeFile], name="toolsNode", messages_key="messages") 
 
 
-graph.add_node(isCodingRelated)
+graph.add_node(isCodingRelated) 
+graph.add_node(offtopic) 
 graph.add_node(startAgent, retry_policy=RetryPolicy(max_attempts=3, initial_interval=1.0)) 
 graph.add_node(preprocessQuery) 
 graph.add_node(rewriteQuery) 
@@ -267,7 +277,7 @@ graph.add_node(evaluateNode)
 graph.add_node(saveChatData)
 
 
-graph.add_edge(START, "preprocessQuery")
+graph.add_edge(START, "isCodingRelated")
 graph.add_conditional_edges(
     "preprocessQuery", 
     routeQuery, 
@@ -292,8 +302,10 @@ graph.add_conditional_edges(
     {"save": "saveChatData", "retrieve": "retrieveSyntax"}
     
 ) 
-graph.add_edge("saveChatData", END)
+graph.add_conditional_edges("isCodingRelated", routeCodingRelated, {"preprocess": "preprocessQuery", "offtopicNode": "offtopic"})
 
+graph.add_edge("saveChatData", END)
+graph.add_edge("offtopic", END)
 app = graph.compile(checkpointer) 
 app.get_graph().draw_png("g.png")
 
