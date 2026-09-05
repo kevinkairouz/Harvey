@@ -16,7 +16,7 @@ from RAG.syntaxRAG import retrieve
 from langgraph.checkpoint.memory import InMemorySaver #fir short term memory
 import uuid
 from langchain_google_genai import ChatGoogleGenerativeAI  
-from queryClassifier import makeClassification 
+from MLmodels.queryClassifier import makeClassification 
 from schema import HarveyState 
 from schema import qualityFormat
 from schema import BaseModel 
@@ -25,7 +25,8 @@ from typing import Any
 import time
 import subprocess 
 import sqlite3 as sql  
-import uuid
+import uuid 
+from MLmodels.queryCodingRelated import codingClassification
 
 load_dotenv()
 config = {"configurable": {"thread_id": "123"}} 
@@ -49,6 +50,8 @@ def isCodingRelated(state: HarveyState) -> dict:
     """
     ...
 
+def routeCodingRelated(state: HarveyState) -> str: 
+    if state[]
 
 def preprocessQuery(state: HarveyState) -> dict: 
     queryClassification = makeClassification(state["messages"][-1].content)
@@ -254,7 +257,7 @@ graph = StateGraph(HarveyState)
 toolsNode = ToolNode([compileCode, appendFile, writeFile], name="toolsNode", messages_key="messages") 
 
 
-
+graph.add_node(isCodingRelated)
 graph.add_node(startAgent, retry_policy=RetryPolicy(max_attempts=3, initial_interval=1.0)) 
 graph.add_node(preprocessQuery) 
 graph.add_node(rewriteQuery) 
