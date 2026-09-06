@@ -1,4 +1,8 @@
-1: work on TUI in the
+1: Create and get the codingRelated classifer working 
+2: create subgraph for api and can see which model version is being used 
+and api can be created to go to subgraph ie LITE and modify schema to direct if we go natural graph 
+or the subgraph
+
 
 2: OPTIONAL idea that the application will have two versions 
 - performance mode (uses my api running on my server best for low-end computers)  
