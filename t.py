@@ -1,4 +1,5 @@
-import uuid
+from MLmodels.queryCodingRelated import codingClassification 
 
-id = uuid.uuid4()
-print(id) 
+query = "help me finalizue a dinner recipe" 
+
+print(codingClassification(query))
