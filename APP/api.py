@@ -45,7 +45,7 @@ async def greetingFAQ():
             message: string
         }
 
-        returns {"harvey_response": string}
+        returns {"harvey_response": stringp}
         
         """
 
