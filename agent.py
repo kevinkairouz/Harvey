@@ -34,7 +34,21 @@ checkpointer = InMemorySaver()
  
 prompt = """
 You are a helpful assistant named Harvey, (your name is Harvey) and you will help write code for us and debug our code show your work step by step and explain your process
-""" 
+"""
+
+def liteSTART(state: HarveyState) -> dict: 
+    return {"useLITEGRAPH": True}
+
+
+def graphDirect(state: HarveyState): 
+    if state["useLITEGRAPH"]: 
+        return "lite" 
+    else: 
+        return "standard" 
+     
+
+
+
 
 def isCodingRelated(state: HarveyState) -> dict: 
     """Make another model in sklearn to see if it is coding-related 
@@ -57,6 +71,11 @@ def routeCodingRelated(state: HarveyState) -> str:
     if state["codingRelated"]: 
         return "preprocess" 
     return "offtopicNode" 
+
+def routeCodingRelatedLITE(state: HarveyState) -> str: 
+    if state["codingRelated"]: 
+        return "retrieve" 
+    return "offtopic" 
 
 
 def offtopic(state: HarveyState) -> dict:
@@ -265,8 +284,22 @@ evaluationModel = init_chat_model(model="qwen3:8b", model_provider="ollama").wit
 searchQueryModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(WebSearch)
 graph = StateGraph(HarveyState)  
 toolsNode = ToolNode([compileCode, appendFile, writeFile, checkPreviousChats], name="toolsNode", messages_key="messages") 
+liteSubGraph = StateGraph(HarveyState)
 
+#SubGraph
+liteSubGraph.add_node(offtopic) 
+liteSubGraph.add_node(retrieveSyntax)  
+liteSubGraph.add_node(startAgent) 
+liteSubGraph.add_node(liteSTART) 
+liteSubGraph.add_node(isCodingRelated) 
+liteSubGraph.add_edge("liteSTART", "isCodingRelated")
+liteSubGraph.add_conditional_edges("isCodingRelated", routeCodingRelatedLITE, {"retrieve": "retrieveSyntax", "offtopicNode": "offtopic"})
+liteSubGraph.add_edge("retrieveSyntax", "startAgent") 
+liteSubGraph.add_edge("startAgent", END) 
+liteSubGraph.add_edge("offtopic", END) 
+subapp = liteSubGraph.compile(checkpointer)
 
+#Parent Graph
 graph.add_node(isCodingRelated) 
 graph.add_node(offtopic) 
 graph.add_node(startAgent, retry_policy=RetryPolicy(max_attempts=3, initial_interval=1.0)) 
@@ -276,8 +309,6 @@ graph.add_node(retrieveSyntax)
 graph.add_node(toolsNode)  
 graph.add_node(evaluateNode) 
 graph.add_node(saveChatData)
-
-
 graph.add_edge(START, "isCodingRelated")
 graph.add_conditional_edges(
     "preprocessQuery", 
@@ -291,10 +322,7 @@ graph.add_conditional_edges(
     {"retrieve": "retrieveSyntax", "rewrite": "rewriteQuery", "end": END}
 
 ) 
-
-
 graph.add_edge("retrieveSyntax", "startAgent")  
-
 graph.add_conditional_edges("startAgent", shouldContinue, {"tool": "toolsNode", "eval": "evaluateNode"})
 graph.add_edge("toolsNode", "startAgent") 
 graph.add_conditional_edges(
@@ -304,19 +332,18 @@ graph.add_conditional_edges(
     
 ) 
 graph.add_conditional_edges("isCodingRelated", routeCodingRelated, {"preprocess": "preprocessQuery", "offtopicNode": "offtopic"})
-
 graph.add_edge("saveChatData", END)
-graph.add_edge("offtopic", END)
+graph.add_edge("offtopic", END) 
 app = graph.compile(checkpointer) 
 app.get_graph().draw_png("g.png")
 
-response = app.invoke({"messages": [HumanMessage("What is the lowest calorie fruit")], "current_message": HumanMessage("What is the lowest calorie fruit")}, config)
+# response = app.invoke({"messages": [HumanMessage("What is the lowest calorie fruit")], "current_message": HumanMessage("What is the lowest calorie fruit")}, config)
 
-def getResponse(query: str):
-    response = app.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query)}, config)
-    return response
+# def getResponse(query: str):
+#     response = app.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query)}, config)
+#     return response
 
-print(getResponse("What is the lowest calorie fruit"))
+# print(getResponse("What is the lowest calorie fruit"))
 
 
 
