@@ -6,8 +6,6 @@ from langchain.tools import tool
 from langgraph.prebuilt import ToolNode  
 from langgraph.graph import START, END, StateGraph 
 from dotenv import load_dotenv 
-# from database.database import fetchRecords, insertRecord  
-# from database.dbresponse import DatabaseResponse
 from langchain_ollama import OllamaEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore # vectorDB class that takes an embeddings
 from langchain_core.documents import Document 
@@ -48,7 +46,7 @@ def isCodingRelated(state: HarveyState) -> dict:
     in the state and we can have where we fill that as a node itself that jumps to end
     
     """ 
-    classification = codingClassification(state["current_message"]) 
+    classification = codingClassification(state["current_message"].content) 
     if classification == "coding": 
         return {"codingRelated": True}
     return {"codingRelated": False}
@@ -63,7 +61,7 @@ def routeCodingRelated(state: HarveyState) -> str:
 
 def offtopic(state: HarveyState) -> dict:
     otm = "Sorry I cannot help you with this task..."
-    return {"current_harvey_response": otm, "messages": otm}
+    return {"current_harvey_response": otm, "messages": [AIMessage(otm)]}
 
 def preprocessQuery(state: HarveyState) -> dict: 
     queryClassification = makeClassification(state["messages"][-1].content)
@@ -312,10 +310,13 @@ graph.add_edge("offtopic", END)
 app = graph.compile(checkpointer) 
 app.get_graph().draw_png("g.png")
 
+response = app.invoke({"messages": [HumanMessage("What is the lowest calorie fruit")], "current_message": HumanMessage("What is the lowest calorie fruit")}, config)
+
 def getResponse(query: str):
     response = app.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query)}, config)
     return response
-    
+
+print(getResponse("What is the lowest calorie fruit"))
 
 
 

@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np 
 from sklearn.model_selection import GridSearchCV
 
-
+# df = pd.read_csv("../data/coding_query_classification_dataset.csv")
 df = pd.read_csv("data/coding_query_classification_dataset.csv") 
 # print(df.info()) 
 X = df["query"]
@@ -22,4 +22,7 @@ model.fit(X_train, Y_train)
 def codingClassification(query: str) -> str: 
     transformedQuery = cv.transform([query]) 
     classification = model.predict(transformedQuery) 
-    return classification[0]
+    return classification[0] 
+
+
+# print(codingClassification("What is the lowest calorie vegteable"))
