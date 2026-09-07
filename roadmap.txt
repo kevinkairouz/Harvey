@@ -1,24 +1,3 @@
-2: create subgraph for api and can see which model version is being used 
-and api can be created to go to subgraph ie LITE and modify schema to direct if we go natural graph 
-or the subgraph
-
-
-2: OPTIONAL idea that the application will have two versions 
-- performance mode (uses my api running on my server best for low-end computers)  
-- local mode (installs model and runs it on the persons computer)
-
-
-OPTIONAL IDEA - LIVE RAG (using seleium for automation and live searching and going to other pages + simialrity search or cosine simialirity)
-
-3: create a TUI with textual 
-4: make an API for a subgraph of the agent for people to call to and get code from 
-
-
-IDEA: OPTIONAL for the future
-something that could be interesting is making a subgraph for the api where it is just sending 
-code back it will be a LITE version of the graph that the BaseModel uses 
-
-
-Lite Version of graph gets no query re-writing and goes straight to retrieve syntax and providng the code snippet to copy 
-
-5: make it into a web app for fun using html css js react + our api  
+1:  OPTIONAL USE REDIS FOR SYSTEM DESIGN
+2: create a TUI with textual 
+3: make it into a web app for fun using html css js react + our api  
