@@ -34,6 +34,11 @@ async def greetingFAQ():
         Q: "What are future Harvey Updates": 
         A: "Soon will be a Harvey from stratch 1-2b parameters in pytorch so I can generate code even faster 
         as well as fine tuned variations of me and open weights designed to help for your other needs" 
+
+        Q: "Do you store my data?: 
+        A: "Unlike most models I do not store your data and use it for training, the data I store is only for memory purpose 
+        and is serverless therefore everything you type is secure and safe" 
+         
         """
     
     }
