@@ -7,4 +7,4 @@ app = FastAPI()
 POST to get a response from the agent and it will be from the SUBGRAPH 
 
 GET to recieve FAQ of the model and its use cases and introduction welcome greeting
-"""
+""" 

@@ -340,12 +340,13 @@ app.get_graph().draw_png("g.png")
 
 # response = app.invoke({"messages": [HumanMessage("What is the lowest calorie fruit")], "current_message": HumanMessage("What is the lowest calorie fruit")}, config)
 
-# def getResponse(query: str):
-#     response = app.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query)}, config)
-#     return response
+def getResponse(query: str):
+    response = app.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query), "useLITEGRAPH": False}, config)
+    return response
 
-# print(getResponse("What is the lowest calorie fruit"))
-
+def subGraphResponse(query: str): 
+    response = subapp.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query), "useLITEGRAPH": True}, config)
+    return response
 
 
 
