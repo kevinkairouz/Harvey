@@ -19,7 +19,7 @@ model = RandomForestClassifier()
 model.fit(X_train, Y_train) 
 
 
-def codingClassification(query: str): 
+def codingClassification(query: str) -> str: 
     transformedQuery = cv.transform([query]) 
     classification = model.predict(transformedQuery) 
     return classification[0]

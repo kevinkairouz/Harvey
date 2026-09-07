@@ -1,4 +1,3 @@
-1: Create and get the codingRelated classifer working 
 2: create subgraph for api and can see which model version is being used 
 and api can be created to go to subgraph ie LITE and modify schema to direct if we go natural graph 
 or the subgraph

@@ -47,18 +47,21 @@ def isCodingRelated(state: HarveyState) -> dict:
     the task is not coding related therefore we cannot help you, and we can make that the AI message by filling that
     in the state and we can have where we fill that as a node itself that jumps to end
     
-    """
-    ...
+    """ 
+    classification = codingClassification(state["current_message"]) 
+    if classification == "coding": 
+        return {"codingRelated": True}
+    return {"codingRelated": False}
+    
+
 
 def routeCodingRelated(state: HarveyState) -> str: 
     if state["codingRelated"]: 
         return "preprocess" 
-     
     return "offtopicNode" 
 
 
 def offtopic(state: HarveyState) -> dict:
-    """This node has direct edge to end"""
     otm = "Sorry I cannot help you with this task..."
     return {"current_harvey_response": otm, "messages": otm}
 
