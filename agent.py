@@ -36,8 +36,8 @@ prompt = """
 You are a helpful assistant named Harvey, (your name is Harvey) and you will help write code for us and debug our code show your work step by step and explain your process
 """
 
-def liteSTART(state: HarveyState) -> dict: 
-    return {"useLITEGRAPH": True}
+# def liteSTART(state: HarveyState) -> dict: 
+#     return {"useLITEGRAPH": True}
 
 
 def graphDirect(state: HarveyState): 
@@ -290,16 +290,16 @@ liteSubGraph = StateGraph(HarveyState)
 liteSubGraph.add_node(offtopic) 
 liteSubGraph.add_node(retrieveSyntax)  
 liteSubGraph.add_node(startAgent) 
-liteSubGraph.add_node(liteSTART) 
 liteSubGraph.add_node(isCodingRelated) 
-liteSubGraph.add_edge("liteSTART", "isCodingRelated")
+liteSubGraph.add_edge(START, "isCodingRelated")
 liteSubGraph.add_conditional_edges("isCodingRelated", routeCodingRelatedLITE, {"retrieve": "retrieveSyntax", "offtopicNode": "offtopic"})
 liteSubGraph.add_edge("retrieveSyntax", "startAgent") 
 liteSubGraph.add_edge("startAgent", END) 
 liteSubGraph.add_edge("offtopic", END) 
-subapp = liteSubGraph.compile(checkpointer)
-
-#Parent Graph
+subapp = liteSubGraph.compile(checkpointer) 
+subapp.get_graph().draw_png("subapp.png")
+#Parent Graph 
+graph.add_node("subapp", subapp)
 graph.add_node(isCodingRelated) 
 graph.add_node(offtopic) 
 graph.add_node(startAgent, retry_policy=RetryPolicy(max_attempts=3, initial_interval=1.0)) 
@@ -308,8 +308,9 @@ graph.add_node(rewriteQuery)
 graph.add_node(retrieveSyntax) 
 graph.add_node(toolsNode)  
 graph.add_node(evaluateNode) 
-graph.add_node(saveChatData)
-graph.add_edge(START, "isCodingRelated")
+graph.add_node(saveChatData) 
+graph.add_conditional_edges(START, graphDirect, {"lite": "subapp", "standard": "isCodingRelated"})
+# graph.add_edge(START, "isCodingRelated")
 graph.add_conditional_edges(
     "preprocessQuery", 
     routeQuery, 
