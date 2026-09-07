@@ -7,5 +7,33 @@ app = FastAPI()
 
 POST to get a response from the agent and it will be from the SUBGRAPH 
 
-GET to recieve FAQ of the model and its use cases and introduction welcome greeting
+GET to recieve FAQ of the model and its use cases and introduction welcome greeting 
 """ 
+
+@app.get("/") 
+async def greetingFAQ(): 
+    return {
+        "message": "GREETINGS WELCOME TO HARVEY - YOUR CODING ASSISTANT",
+        "FAQ": 
+        """ 
+        Q: "What is Harvey"
+        A: "Harvey is an AI Coding assistant used to help students learn computer science concepts and to 
+        debug any code" 
+
+        Q: "What are Harvey's capabilities" 
+        A: "I am able to write code, fix bugs, answer any computer science questions to help your understanding!" 
+
+        Q: "Can you do anything" 
+        A: "Unfortunately, I am limited to coding as I will not be able to assist with any non-coding questions
+        I am tailored to helping you tackle whatever comes your way in the terminal!" 
+
+        Q: "How were you built" 
+        A: "I was built using open weights and langgraph in python! however, in future updates I will be trained and fine tuned to become stronger 
+        therefore I can assist you in your hardest problems and projects" 
+
+        Q: "What are future Harvey Updates": 
+        A: "Soon will be a Harvey from stratch 1-2b parameters in pytorch so I can generate code even faster 
+        as well as fine tuned variations of me and open weights designed to help for your other needs" 
+        """
+    
+    }
