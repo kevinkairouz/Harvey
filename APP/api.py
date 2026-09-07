@@ -1,5 +1,6 @@
 from fastapi import FastAPI  
-from agent import subGraphResponse
+from agent import subGraphResponse 
+from query import Query
 
 app = FastAPI()
 
@@ -38,7 +39,22 @@ async def greetingFAQ():
         Q: "Do you store my data?: 
         A: "Unlike most models I do not store your data and use it for training, the data I store is only for memory purpose 
         and is serverless therefore everything you type is secure and safe" 
-         
+
+        Q: "What is the format of the request sent in order to get a response" 
+        A: {
+            message: string
+        }
+
+        returns {"harvey_response": string}
+        
         """
+
+
     
-    }
+    } 
+
+@app.post("/response") 
+async def harveyResponse(query: Query): 
+    response = subGraphResponse(query) 
+    return {"harveyResponse": response["current_harvey_response"]}
+
