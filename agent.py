@@ -282,7 +282,7 @@ def checkPreviousChats(query: str) -> str:
 
 
 
-model = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).bind_tools([compileCode, appendFile, writeFile, checkPreviousChats])  
+model = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).bind_tools([compileCode, appendFile, writeFile, checkPreviousChats, readFile])  
 plainModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key"))
 evaluationModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).with_structured_output(qualityFormat)
 searchQueryModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).with_structured_output(WebSearch)
@@ -292,7 +292,7 @@ searchQueryModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.geten
 # evaluationModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(qualityFormat)
 # searchQueryModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(WebSearch)
 graph = StateGraph(HarveyState)  
-toolsNode = ToolNode([compileCode, appendFile, writeFile, checkPreviousChats], name="toolsNode", messages_key="messages", handle_tool_errors=True) 
+toolsNode = ToolNode([compileCode, appendFile, writeFile, checkPreviousChats, readFile], name="toolsNode", messages_key="messages", handle_tool_errors=True) 
 
 graph.add_node(isCodingRelated) 
 graph.add_node(offtopic) 
@@ -329,7 +329,7 @@ graph.add_conditional_edges("isCodingRelated", routeCodingRelated, {"preprocess"
 graph.add_edge("saveChatData", END)
 graph.add_edge("offtopic", END) 
 app = graph.compile(checkpointer) 
-app.get_graph().draw_png("g.png")
+app.get_graph().draw_png("workflow.png")
 
 
 def getResponse(query: str):
