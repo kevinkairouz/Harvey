@@ -1,29 +1,22 @@
 from langchain.messages import HumanMessage, AIMessage 
 from langchain_core.messages import BaseMessage, AIMessage, HumanMessage, SystemMessage
 from langgraph.types import RetryPolicy
-from langchain.chat_models import init_chat_model 
 from langchain.tools import tool 
 from langgraph.prebuilt import ToolNode  
 from langgraph.graph import START, END, StateGraph 
 from dotenv import load_dotenv 
-from langchain_ollama import OllamaEmbeddings 
 from langchain_anthropic import ChatAnthropic
-from langchain_core.vectorstores import InMemoryVectorStore # vectorDB class that takes an embeddings
+from langchain_core.vectorstores import InMemoryVectorStore 
 from langchain_core.documents import Document 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from RAG.syntaxRAG import retrieve 
-from langgraph.checkpoint.memory import InMemorySaver #fir short term memory
-import uuid
-from langchain_google_genai import ChatGoogleGenerativeAI  
+from langgraph.checkpoint.memory import InMemorySaver 
 from MLmodels.queryClassifier import makeClassification 
 from schema import HarveyState 
 from schema import qualityFormat
 from schema import BaseModel 
 from RAG.ragtype import WebSearch 
-from typing import Any 
-import time
 import subprocess 
-import uuid 
 from MLmodels.queryCodingRelated import classifyIntent 
 from MLmodels.CodingRelatedType import CodingRelatedType
 import os 
@@ -40,7 +33,8 @@ prompt = """
 You are a helpful assistant named Harvey, (your name is Harvey) 
 and you will help write code for us and debug our code 
 internally before you write any code think about your work and analyze and reason 
-step by step interally before you provide any output 
+step by step interally before you provide any output
+
 """
 
 
@@ -70,11 +64,6 @@ def routeCodingRelated(state: HarveyState) -> str:
     if state["codingRelated"]: 
         return "preprocess" 
     return "offtopicNode" 
-
-def routeCodingRelatedLITE(state: HarveyState) -> str: 
-    if state["codingRelated"]: 
-        return "retrieve" 
-    return "offtopic" 
 
 
 def offtopic(state: HarveyState) -> dict:

@@ -4,7 +4,6 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer, CountVectorizer
 from sklearn.model_selection import train_test_split, RandomizedSearchCV, GridSearchCV
 from sklearn.metrics import f1_score, classification_report 
-from sklearn.model_selection import cross_validate 
 from pandas import DataFrame
 
 
