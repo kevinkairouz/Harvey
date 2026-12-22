@@ -151,7 +151,22 @@ def writeFile(filename: str, code: str) -> str:
     """ 
     with open(filename, "w") as file:  
         file.write(code) 
-    return f"Wrote to {filename}" 
+    return f"Wrote to {filename}"  
+
+@tool 
+def readFile(filename: str) -> str: 
+    """
+    Reads a file with the correct extension (.py, .java, .cpp, .js, .html) 
+    Args: 
+    - filename: str 
+
+    Return type (str) 
+    - returns file.read() which is the str in the file (code) 
+    
+    """ 
+    with open(file=filename, mode="r") as file:  
+        return file.read()
+
 
 @tool
 def appendFile(filename: str, code: str) -> str: 
