@@ -1,3 +1,0 @@
-1:  OPTIONAL USE REDIS FOR SYSTEM DESIGN
-2: create a TUI with textual 
-3: make it into a web app for fun using html css js react + our api  

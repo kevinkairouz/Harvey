@@ -23,10 +23,11 @@ from RAG.ragtype import WebSearch
 from typing import Any 
 import time
 import subprocess 
-import sqlite3 as sql  
 import uuid 
-from MLmodels.queryCodingRelated import codingClassification
-import os
+from MLmodels.queryCodingRelated import classifyIntent 
+from MLmodels.CodingRelatedType import CodingRelatedType
+import os 
+import mysql.connector as sql
 
 
 load_dotenv()
@@ -38,19 +39,12 @@ checkpointer = InMemorySaver()
 prompt = """
 You are a helpful assistant named Harvey, (your name is Harvey) 
 and you will help write code for us and debug our code 
-show your work step by step to solve problems
+internally before you write any code think about your work and analyze and reason 
+step by step interally before you provide any output 
 """
 
-# def liteSTART(state: HarveyState) -> dict: 
-#     return {"useLITEGRAPH": True}
 
 
-def graphDirect(state: HarveyState): 
-    if state["useLITEGRAPH"]: 
-        return "lite" 
-    else: 
-        return "standard" 
-     
 
 
 
@@ -65,8 +59,8 @@ def isCodingRelated(state: HarveyState) -> dict:
     in the state and we can have where we fill that as a node itself that jumps to end
     
     """ 
-    classification = codingClassification(state["current_message"].content) 
-    if classification == "coding": 
+    classification = classifyIntent(state["current_message"].content) 
+    if classification == True: 
         return {"codingRelated": True}
     return {"codingRelated": False}
     
@@ -107,8 +101,8 @@ def rewriteQuery(state: HarveyState) -> dict:
     sysprompt = "please rewrite this user's message for clarity your response should only be the rewritten user message: " 
     sysprompt += state["messages"][-1].content  
     sys = HumanMessage(sysprompt)
-    newQuery = model.invoke([sys]) 
-    return {"messages": [HumanMessage(newQuery.content)]}
+    newQuery = plainModel.invoke([sys])
+    return {"messages": [HumanMessage(newQuery.text)]}
 
 
 
@@ -128,7 +122,7 @@ def queryAuthRoute(state: HarveyState) -> str:
     
 def startAgent(state: HarveyState) -> dict:
     instructions = prompt + "Use this retrieved information if it helps: " + state["retrieved_info"]
-    response = model.invoke([SystemMessage(instructions)] + state["messages"])
+    response = model.invoke([SystemMessage(prompt)] + state["messages"])    
     for call in response.tool_calls:
         print("TOOL:", call["name"], call["args"])
     return {"messages": [response], "current_harvey_response": response.text}
@@ -196,10 +190,7 @@ def retrieveSyntax(state: HarveyState) -> dict:
     documents = retrieve(query["search_query"]) 
     for doc in documents:
         information += doc.page_content
-
-    response = plainModel.invoke([HumanMessage(information)])
-    return {"retrieved_info": information}
-
+    return {"retrieved_info": information, "messages": [HumanMessage("Use this retrieved information if it helps: " + information)]}
 
 @tool 
 def compileCode(command: str) -> str: 
@@ -229,33 +220,21 @@ def evaluateNode(state: HarveyState) -> HarveyState:
 
 
 def confidenceRouter(state: HarveyState) -> str: 
-    if state["retrieved_info_quality"] > 70: 
+    if state["retrieved_info_quality"] > 50: 
         return "save" 
     else: 
         return "retrieve"
 
 
 def saveChatData(state: HarveyState) -> dict: 
-    createQuery = """
-    create table if not exists harveyChats(
-        chat_id text primary key, 
-        harveyResponse text, 
-        user_query text,
-        retrieved_Info text, 
-        infoHelpfulness float
-    )
-    """ 
-    chat_id = uuid.uuid4().int 
-    chat_id = str(chat_id) 
     userQuery = state["current_message"].content 
     harveyResponse = state["current_harvey_response"] 
     retrievedInfo = state["retrieved_info"] 
     helpfulness = state["retrieved_info_quality"] 
-    data = (chat_id, harveyResponse, userQuery, retrievedInfo, helpfulness)
-    conn = sql.connect("harvey.db")
+    data = (harveyResponse, userQuery, retrievedInfo, helpfulness)
+    conn = sql.connect(user="root", password=os.getenv("db_password"), host="localhost", database="Harvey")
     cursor = conn.cursor() 
-    cursor.execute(createQuery) 
-    cursor.execute("insert into harveyChats values (?, ?, ?, ?, ?)", data) 
+    cursor.execute("insert into harveyChats (harveyResponse, user_query, retrieved_info, info_helpfulness) values (%s, %s, %s, %s)", data) 
     conn.commit()
     return {"databaseTransaction": True}
 
@@ -263,12 +242,15 @@ def saveChatData(state: HarveyState) -> dict:
 @tool
 def checkPreviousChats(query: str) -> str:
     """Queries the Database for previous chats
+
+    ***IMPORTANT***: Queries a MySQL database THIS IS A MYSQL DATABASE
     
     SCHEMA OF harveyChats table: 
+        chat_id int primary key auto_increment
         harveyResponse: text, 
         user_query text, 
         retrieved_Info text, 
-        infoHelpfulness float
+        info_helpfulness float
 
     Args: 
     - query (SQL query for Database)
@@ -277,7 +259,7 @@ def checkPreviousChats(query: str) -> str:
     - String f'You have queried the harveyChats table and the query has retrieved the following results {records}'
     
     """
-    conn = sql.connect("harvey.db")
+    conn = sql.connect(user="root", password=os.getenv("db_password"), host="localhost", database="Harvey")
     cursor = conn.cursor() 
     cursor.execute(query) 
     results = cursor.fetchall() 
@@ -295,7 +277,7 @@ searchQueryModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.geten
 # evaluationModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(qualityFormat)
 # searchQueryModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(WebSearch)
 graph = StateGraph(HarveyState)  
-toolsNode = ToolNode([compileCode, appendFile, writeFile, checkPreviousChats], name="toolsNode", messages_key="messages") 
+toolsNode = ToolNode([compileCode, appendFile, writeFile, checkPreviousChats], name="toolsNode", messages_key="messages", handle_tool_errors=True) 
 
 graph.add_node(isCodingRelated) 
 graph.add_node(offtopic) 

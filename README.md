@@ -1,139 +1,133 @@
 # Harvey
 
-An AI coding agent built with LangGraph that writes and debugs code, featuring dynamic RAG, query rewriting, ML-based guardrails, a self-evaluation/retrieval loop, and a FastAPI interface. Harvey runs entirely on local open-weight models via Ollama.
+Harvey is an AI coding agent built with LangChain, LangGraph and the Claude API.
+
+It searches the web for relevant documentation, writes code to files, runs it, and uses the errors it gets back to fix its own mistakes.
 
 ## Features
 
-* Dual-graph architecture: a full-featured **standard graph** and a lightweight **subgraph** ("lite mode") for faster responses
-* Coding-relevance guardrail that filters out off-topic requests before any work begins
-* Query-quality classifier that automatically rewrites vague/poor user queries before retrieval
-* Human-in-the-loop approval step for rewritten queries
-* Dynamic RAG: live web search (DuckDuckGo) + HTML scraping (BeautifulSoup) + local embeddings (Ollama `nomic-embed-text`) into an in-memory vector store
-* Self-evaluation loop that scores retrieved information and re-retrieves if confidence is too low
-* Agent tool use: writing files, appending to files, compiling/running code, and querying past chat history
-* Persistent short-term memory via LangGraph's checkpointer
-* Chat logging to SQLite (`harvey.db`) for retrieval quality tracking
-* FastAPI backend exposing a `POST /response` endpoint for the agent and a `GET /` FAQ endpoint
+* **Agent with tools:** writes files, appends to files, runs terminal commands, and queries past chats with SQL
+* **Live RAG:** searches the web with Tavily, then chunks, embeds and ranks the results for every question
+* **Off-topic guardrail:** Claude checks each question with structured output and blocks anything that isn't about coding
+* **Query rewriting:** a scikit-learn classifier rates how clear the question is, and unclear questions are rewritten by the LLM
+* **Human in the loop:** you approve or reject a rewritten question before Harvey uses it
+* **Retrieval scoring:** the LLM scores how useful the retrieved information was, and low scores trigger another search
+* **Memory:** LangGraph's checkpointer keeps the current session, and Harvey can write its own SQL to search past sessions
+* **Logging:** every answered question is saved to MySQL with its response, retrieved context and score
 
-## Architecture
+## How it works
 
-Harvey is built as a LangGraph `StateGraph`, with a smaller subgraph nested inside the main graph for lite-mode requests.
+![Harvey graph](g.png)
 
-### Standard Graph
+1. **isCodingRelated:** Claude classifies the question. Off-topic questions go to `offtopic` and stop there.
+2. **preprocessQuery:** rates the quality of the question.
+3. **rewriteQuery:** rewrites `poor` and `needs-work` questions, then asks the user to approve the new version.
+4. **retrieveSyntax:** turns the question into a search query, retrieves the most relevant chunks and adds them to the conversation.
+5. **startAgent:** Claude answers using the system prompt and the conversation so far, including the retrieved chunks.
+6. **toolsNode:** runs any tools Claude asked for and sends the results back to `startAgent`. This repeats until no more tools are needed.
+7. **evaluateNode:** scores the retrieved information from 1 to 100. A score of 50 or below searches again.
+8. **saveChatData:** saves the chat to MySQL.
 
-1. **isCodingRelated** — a guardrail node that classifies whether the user's message is coding-related. Off-topic requests are routed straight to an `offtopic` node and end the run.
-2. **preprocessQuery** — classifies query quality (e.g. `good`, `needs-work`, `poor`).
-3. **rewriteQuery** — if the query needs work, an LLM rewrites it for clarity. A human-in-the-loop check (`queryAuthRoute`) approves, rejects, or re-triggers the rewrite before continuing.
-4. **retrieveSyntax** — builds a search query, retrieves and embeds web documents, and returns the most relevant chunks.
-5. **startAgent** — the main tool-calling LLM node, with a retry policy for resiliency.
-6. **toolsNode** — executes any tool calls (write file, append file, compile code, query past chats) and loops back to `startAgent`.
-7. **evaluateNode** — scores the usefulness of the retrieved information against the current task.
-8. **confidenceRouter** — if the score is high enough, the chat is saved to the database; otherwise, Harvey retrieves again.
-9. **saveChatData** — persists the query, response, retrieved context, and helpfulness score to SQLite.
+A recursion limit of 30 steps stops a question from running forever.
 
-### Lite Subgraph
+## RAG pipeline
 
-A trimmed-down version of the same idea for quicker turnarounds: `isCodingRelated → retrieveSyntax → startAgent → END`, with the same off-topic guardrail.
+1. **Search:** Tavily returns the top 3 pages with their text
+2. **Chunk:** `RecursiveCharacterTextSplitter` splits pages into 1,000-character chunks with a 200-character overlap
+3. **Embed:** FastEmbed (`bge-small-en-v1.5`) embeds the chunks and the query locally
+4. **Rank:** a NumPy dot product scores each chunk against the query, and the top 3 are returned
+5. **Generate:** those chunks are added to the conversation as a message for Claude
 
-Both graphs are compiled with an `InMemorySaver` checkpointer for conversational memory, and their structures are rendered to `g.png` (standard graph) and `subapp.png` (lite subgraph).
+## Classifiers
 
-## Guardrails / ML Components
-
-| Model | Type | Purpose |
+| Purpose | Model | Why |
 |---|---|---|
-| `codingClassification` | `RandomForestClassifier` (scikit-learn, `CountVectorizer`) | Filters whether a user query is coding-related |
-| `makeClassification` | `GradientBoostingClassifier` (scikit-learn, `TfidfVectorizer`) | Rates query quality (good / needs-work / poor) to decide whether to rewrite |
+| Is the question about coding? | Claude Haiku with structured output | A mistake blocks a real question, so it needs to understand intent |
+| How clear is the question? | Gradient Boosting with `TfidfVectorizer`, trained on 604 questions | A mistake only means an extra rewrite, so a fast local model is enough |
 
-Both classifiers are trained on CSV datasets in `data/` at import time.
+The coding check was originally a Random Forest. It scored well on its own dataset but often misjudged everyday questions, so it was replaced with an LLM.
 
-## RAG Pipeline
+## Tools
 
-* Search queries are generated by an LLM constrained to structured output (`WebSearch` schema)
-* `ddgs` performs the web search; `requests` + `BeautifulSoup` fetch and parse page text
-* Documents are chunked with `RecursiveCharacterTextSplitter` and embedded with `OllamaEmbeddings` (`nomic-embed-text`) into an `InMemoryVectorStore`
-* The top matching chunks are returned to the agent as retrieved context
+| Tool | What it does |
+|---|---|
+| `writeFile` | Writes code to a new file |
+| `appendFile` | Adds code to an existing file |
+| `compileCode` | Runs a terminal command and reports success or the error |
+| `checkPreviousChats` | Runs a SQL query written by Claude on the `harveyChats` table |
 
-## Agent Tools
+> **Note:** `compileCode` runs commands on your machine without asking first. Only run Harvey in a folder and environment you trust.
 
-* `writeFile(filename, code)` — writes code to a new file
-* `appendFile(filename, code)` — appends code to an existing file
-* `compileCode(command)` — runs a terminal command to compile/execute code and reports errors
-* `checkPreviousChats(query)` — runs a SQL query against the `harveyChats` table for prior context
-
-## API
-
-Built with FastAPI (`APP/api.py`):
-
-* `GET /` — returns a welcome message and FAQ about Harvey
-* `POST /response` — takes a `Query` (human message) and returns Harvey's response from the lite subgraph
-
-## Project Structure
-
-```
-├── agent.py                        # Core LangGraph agent: graph, subgraph, nodes, tools
-├── schema.py                       # HarveyState TypedDict and structured-output schemas
-├── demo.py                         # CLI loop for chatting with Harvey (standard graph)
-├── t.py                            # Quick test script for the lite subgraph
-├── g.png / subapp.png              # Rendered graph diagrams
-├── harvey.db                       # SQLite database of logged chats
-├── APP/
-│   ├── api.py                      # FastAPI app and endpoints
-│   └── query.py                    # Query dataclass for API requests
-├── MLmodels/
-│   ├── queryClassifier.py          # Query-quality GradientBoostingClassifier
-│   └── queryCodingRelated.py       # Coding-relevance RandomForestClassifier
-├── RAG/
-│   ├── syntaxRAG.py                # Web search, scraping, embedding, retrieval
-│   └── ragtype.py                  # WebSearch structured-output schema
-└── data/
-    ├── queryquality.csv            # Training data for query-quality classifier
-    └── coding_query_classification_dataset.csv  # Training data for coding-relevance classifier
-```
-
-## Tech Stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
-| Agent orchestration | LangGraph (`StateGraph`, subgraphs, checkpointing, `RetryPolicy`) |
-| LLM framework | LangChain (`init_chat_model`, tools, structured output) |
-| LLM runtime | Ollama (local, `qwen3:8b`) |
-| Embeddings | Ollama `nomic-embed-text` |
-| Vector store | LangChain `InMemoryVectorStore` |
-| Web search / scraping | `ddgs`, `requests`, `BeautifulSoup` |
-| ML guardrails | scikit-learn (`GradientBoostingClassifier`, `RandomForestClassifier`) |
-| Data | pandas, NumPy |
-| Backend API | FastAPI |
-| Storage | SQLite |
+| Agent | LangGraph, LangChain |
+| LLM | Claude API (Claude Haiku) |
+| Web search | Tavily |
+| Embeddings | FastEmbed |
+| Machine learning and data | scikit-learn, pandas, NumPy |
+| Database | MySQL |
 
-## Installation & Setup
+## Setup
 
-Prerequisites:
-* Python 3.10+
-* [Ollama](https://ollama.com) running locally with `qwen3:8b` and `nomic-embed-text` pulled
-* Graphviz (for rendering `g.png` / `subapp.png` via `draw_png`)
+You need Python 3.10+, a running MySQL server, [Graphviz](https://graphviz.org) (used to draw `g.png`), an [Anthropic](https://console.anthropic.com) API key and a [Tavily](https://app.tavily.com) API key.
 
-Install dependencies:
 ```
-pip install langchain langchain-core langchain-ollama langchain-google-genai langchain-text-splitters langgraph fastapi python-dotenv beautifulsoup4 pypdf requests ddgs scikit-learn pandas numpy pydantic
+pip install langchain langchain-core langchain-anthropic langchain-text-splitters langgraph tavily-python fastembed scikit-learn pandas numpy pydantic python-dotenv pygraphviz mysql-connector-python
+```
+
+Create a `.env` file in the project folder:
+
+```
+anthropic_key=your-key
+tavily_key=your-key
+db_password=your-mysql-root-password
+```
+
+Create the database:
+
+```sql
+CREATE DATABASE Harvey;
+USE Harvey;
+
+CREATE TABLE harveyChats (
+    chat_id INT PRIMARY KEY AUTO_INCREMENT,
+    harveyResponse TEXT,
+    user_query TEXT,
+    retrieved_info TEXT,
+    info_helpfulness FLOAT
+);
 ```
 
 ## Usage
 
-**CLI demo (standard graph):**
 ```
 python demo.py
 ```
 
-**Quick test (lite subgraph):**
 ```
-python t.py
+Query: Please write a file called hello world in python that prints hello world to the console
+TOOL: writeFile {'filename': 'hello_world.py', ...}
+TOOL: compileCode {'command': 'python hello_world.py'}
+TOOL: compileCode {'command': 'python3 hello_world.py'}
 ```
 
-**API server:**
+In this run, `python` wasn't available, so Harvey read the error and tried `python3` instead. Enter `q` to exit.
+
+## Project structure
+
 ```
-uvicorn APP.api:app --reload
-```
-Then send a POST request to `/response` with:
-```json
-{ "humanQuery": "How do I connect Python to SQL?" }
+├── agent.py                   # Graph, nodes, tools and routing
+├── schema.py                  # Graph state and structured output schema
+├── demo.py                    # Command line chat
+├── RAG/
+│   ├── syntaxRAG.py           # Search, chunk, embed and rank
+│   └── ragtype.py             # Search query schema
+├── MLmodels/
+│   ├── queryCodingRelated.py  # LLM off-topic check
+│   ├── CodingRelatedType.py   # Structured output for the off-topic check
+│   └── queryClassifier.py     # Question quality classifier
+├── data/                      # Training data
+└── g.png                      # Diagram of the graph
 ```
