@@ -1,12 +1,13 @@
 from langchain.messages import HumanMessage, AIMessage 
-from langchain_core.messages import BaseMessage, AIMessage, HumanMessage
+from langchain_core.messages import BaseMessage, AIMessage, HumanMessage, SystemMessage
 from langgraph.types import RetryPolicy
 from langchain.chat_models import init_chat_model 
 from langchain.tools import tool 
 from langgraph.prebuilt import ToolNode  
 from langgraph.graph import START, END, StateGraph 
 from dotenv import load_dotenv 
-from langchain_ollama import OllamaEmbeddings
+from langchain_ollama import OllamaEmbeddings 
+from langchain_anthropic import ChatAnthropic
 from langchain_core.vectorstores import InMemoryVectorStore # vectorDB class that takes an embeddings
 from langchain_core.documents import Document 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -25,15 +26,19 @@ import subprocess
 import sqlite3 as sql  
 import uuid 
 from MLmodels.queryCodingRelated import codingClassification
+import os
+
 
 load_dotenv()
-config = {"configurable": {"thread_id": "123"}} 
+config = {"configurable": {"thread_id": "123"}, "recursion_limit": 30}
 checkpointer = InMemorySaver() 
 
 
  
 prompt = """
-You are a helpful assistant named Harvey, (your name is Harvey) and you will help write code for us and debug our code show your work step by step and explain your process
+You are a helpful assistant named Harvey, (your name is Harvey) 
+and you will help write code for us and debug our code 
+show your work step by step to solve problems
 """
 
 # def liteSTART(state: HarveyState) -> dict: 
@@ -121,9 +126,12 @@ def queryAuthRoute(state: HarveyState) -> str:
 
 
     
-def startAgent(state: HarveyState) -> dict: 
-    response = model.invoke(state["messages"][-5:]) 
-    return {"messages": [response], "current_harvey_response": response.content} 
+def startAgent(state: HarveyState) -> dict:
+    instructions = prompt + "Use this retrieved information if it helps: " + state["retrieved_info"]
+    response = model.invoke([SystemMessage(instructions)] + state["messages"])
+    for call in response.tool_calls:
+        print("TOOL:", call["name"], call["args"])
+    return {"messages": [response], "current_harvey_response": response.text}
 
 
 def shouldContinue(state: HarveyState) -> str: 
@@ -205,7 +213,7 @@ def compileCode(command: str) -> str:
     Returns: 
     - message where the error is returned 
     """ 
-    terminalResponse = subprocess.run(command, capture_output=True, text=True) 
+    terminalResponse = subprocess.run(command, shell=True, capture_output=True, text=True)    
     if terminalResponse.returncode == 0: 
         return f"The code has compiled successfuly"
     else: 
@@ -216,7 +224,7 @@ def evaluateNode(state: HarveyState) -> HarveyState:
     prompt = f"Rate the usefulness of the following information with respect to the current task: {state['retrieved_info']}" 
     userPrompt = HumanMessage(content=prompt)
     retrievedQuality = evaluationModel.invoke([userPrompt]) 
-    print(retrievedQuality.retrieved_info_quality)
+    print(f"The Quality of the retrieved info was {retrievedQuality.retrieved_info_quality}")
     return {"retrieved_info_quality": retrievedQuality.retrieved_info_quality} 
 
 
@@ -277,29 +285,18 @@ def checkPreviousChats(query: str) -> str:
 
 
 
+model = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).bind_tools([compileCode, appendFile, writeFile, checkPreviousChats])  
+plainModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key"))
+evaluationModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).with_structured_output(qualityFormat)
+searchQueryModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).with_structured_output(WebSearch)
 
-model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile, checkPreviousChats])  
-plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
-evaluationModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(qualityFormat)
-searchQueryModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(WebSearch)
+# model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile, checkPreviousChats])  
+# plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
+# evaluationModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(qualityFormat)
+# searchQueryModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(WebSearch)
 graph = StateGraph(HarveyState)  
 toolsNode = ToolNode([compileCode, appendFile, writeFile, checkPreviousChats], name="toolsNode", messages_key="messages") 
-liteSubGraph = StateGraph(HarveyState)
 
-#SubGraph
-liteSubGraph.add_node(offtopic) 
-liteSubGraph.add_node(retrieveSyntax)  
-liteSubGraph.add_node(startAgent) 
-liteSubGraph.add_node(isCodingRelated) 
-liteSubGraph.add_edge(START, "isCodingRelated")
-liteSubGraph.add_conditional_edges("isCodingRelated", routeCodingRelatedLITE, {"retrieve": "retrieveSyntax", "offtopicNode": "offtopic"})
-liteSubGraph.add_edge("retrieveSyntax", "startAgent") 
-liteSubGraph.add_edge("startAgent", END) 
-liteSubGraph.add_edge("offtopic", END) 
-subapp = liteSubGraph.compile(checkpointer) 
-subapp.get_graph().draw_png("subapp.png")
-#Parent Graph 
-graph.add_node("subapp", subapp)
 graph.add_node(isCodingRelated) 
 graph.add_node(offtopic) 
 graph.add_node(startAgent, retry_policy=RetryPolicy(max_attempts=3, initial_interval=1.0)) 
@@ -309,8 +306,7 @@ graph.add_node(retrieveSyntax)
 graph.add_node(toolsNode)  
 graph.add_node(evaluateNode) 
 graph.add_node(saveChatData) 
-graph.add_conditional_edges(START, graphDirect, {"lite": "subapp", "standard": "isCodingRelated"})
-# graph.add_edge(START, "isCodingRelated")
+graph.add_edge(START, "isCodingRelated")
 graph.add_conditional_edges(
     "preprocessQuery", 
     routeQuery, 
@@ -338,15 +334,12 @@ graph.add_edge("offtopic", END)
 app = graph.compile(checkpointer) 
 app.get_graph().draw_png("g.png")
 
-# response = app.invoke({"messages": [HumanMessage("What is the lowest calorie fruit")], "current_message": HumanMessage("What is the lowest calorie fruit")}, config)
 
 def getResponse(query: str):
-    response = app.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query), "useLITEGRAPH": False}, config)
+    response = app.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query)}, config)
     return response
 
-def subGraphResponse(query: str): 
-    response = subapp.invoke({"messages": [HumanMessage(query)], "current_message": HumanMessage(query), "useLITEGRAPH": True}, config)
-    return response
+
 
 
 
