@@ -1,6 +1,6 @@
 # Harvey
 
-Harvey is an AI coding agent built with LangChain, LangGraph and the Claude API.
+Harvey is an AI coding agent built with LangChain, LangGraph and the Claude API/Local Ollama model (switch to local branch)..
 
 It searches the web for relevant documentation, writes code to files, runs it, and uses the errors it gets back to fix its own mistakes.
 
