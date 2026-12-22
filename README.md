@@ -17,7 +17,7 @@ It searches the web for relevant documentation using the Tavily API, writes code
 
 ## How it works
 
-![Harvey graph](g.png)
+![Harvey graph](workflow.png)
 
 1. **isCodingRelated:** Claude classifies the question. Off-topic questions go to `offtopic` and stop there.
 2. **preprocessQuery:** rates the quality of the user's query.
@@ -78,5 +78,5 @@ It searches the web for relevant documentation using the Tavily API, writes code
 │   ├── CodingRelatedType.py   # Structured output for the off-topic check
 │   └── queryClassifier.py     # Question quality classifier
 ├── data/                      # Training data
-└── g.png                      # Diagram of the graph
+└── workflow.png                      # Diagram of the graph
 ```
