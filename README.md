@@ -6,7 +6,7 @@ It searches the web for relevant documentation using the Tavily API, writes code
 
 ## Features
 
-* **Agent with tools:** writes files, appends to files, runs terminal commands, and queries past chats with SQL 
+* **Agent with tools:** reads files, writes files, appends to files, runs terminal commands, and queries past chats with SQL 
 * **Live RAG:** searches the web with Tavily, then chunks, embeds and ranks the results for every question
 * **Off-topic guardrail:** Claude checks each question and blocks anything that isn't about coding
 * **Query rewriting:** a scikit-learn machine learning model (classifier) rates how clear the question is, and unclear questions are rewritten by the LLM
@@ -47,7 +47,8 @@ It searches the web for relevant documentation using the Tavily API, writes code
 
 | Tool | What it does |
 |---|---|
-| `writeFile` | Writes code to a new file |
+| `readFile` | Reads the code in an existing file, so Harvey can debug or change it |
+| `writeFile` | Writes code to a file |
 | `appendFile` | Adds code to an existing file |
 | `compileCode` | Runs a terminal command and reports success or the error |
 | `checkPreviousChats` | Runs a SQL query written by Claude on the `harveyChats` table |
@@ -78,5 +79,5 @@ It searches the web for relevant documentation using the Tavily API, writes code
 │   ├── CodingRelatedType.py   # Structured output for the off-topic check
 │   └── queryClassifier.py     # Question quality classifier
 ├── data/                      # Training data
-└── workflow.png                      # Diagram of the graph
+└── workflow.png               # Diagram of the graph
 ```
