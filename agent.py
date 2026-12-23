@@ -221,11 +221,6 @@ def evaluateNode(state: HarveyState) -> HarveyState:
     return {"retrieved_info_quality": retrievedQuality.retrieved_info_quality} 
 
 
-def confidenceRouter(state: HarveyState) -> str: 
-    if state["retrieved_info_quality"] > 50: 
-        return "save" 
-    else: 
-        return "retrieve"
 
 
 def saveChatData(state: HarveyState) -> dict: 
@@ -305,13 +300,8 @@ graph.add_conditional_edges(
 ) 
 graph.add_edge("retrieveSyntax", "startAgent")  
 graph.add_conditional_edges("startAgent", shouldContinue, {"tool": "toolsNode", "eval": "evaluateNode"})
-graph.add_edge("toolsNode", "startAgent") 
-graph.add_conditional_edges(
-    "evaluateNode", 
-    confidenceRouter, 
-    {"save": "saveChatData", "retrieve": "retrieveSyntax"}
-    
-) 
+graph.add_edge("toolsNode", "startAgent")  
+graph.add_edge("evaluateNode", "saveChatData")
 graph.add_conditional_edges("isCodingRelated", routeCodingRelated, {"preprocess": "preprocessQuery", "offtopicNode": "offtopic"})
 graph.add_edge("saveChatData", END)
 graph.add_edge("offtopic", END) 

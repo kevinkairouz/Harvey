@@ -16,7 +16,7 @@ class HarveyState(TypedDict):
     useLITEGRAPH: bool 
 
 class qualityFormat(BaseModel): 
-    retrieved_info_quality: float = Field("A numerical score that indicates how helpful was the information from our RAG system that ranges from 1-100")
+    retrieved_info_quality: float = Field("A numerical score that indicates how helpful/relevant was the information from our RAG system that ranges from 1-100")
 
 
     
