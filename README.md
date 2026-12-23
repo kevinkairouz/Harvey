@@ -40,7 +40,7 @@ It searches the web for relevant documentation using the Tavily API, writes code
 | Purpose | Model | Why |
 |---|---|---|
 | Is the question about coding? | Claude Haiku with structured output | A mistake blocks a real question, so it needs to understand intent |
-| How clear is the question? | Gradient Boosting with `TfidfVectorizer`, trained on 604 questions | A mistake only means an extra rewrite, so a fast local model is enough |
+| How clear is the question? | Gradient Boosting with `TfidfVectorizer`, trained on about 440 questions | A mistake only means an extra rewrite, so a fast local model is enough |
 
 
 ## Tools
@@ -65,12 +65,58 @@ It searches the web for relevant documentation using the Tavily API, writes code
 | Machine learning and data | scikit-learn, pandas, NumPy |
 | Database | MySQL |
 
+## Setup
+
+You need Python 3.11+, a running MySQL server, an [Anthropic](https://console.anthropic.com) API key and a [Tavily](https://app.tavily.com) API key.
+
+1. Clone the repo and install the packages:
+
+```
+git clone https://github.com/kevinkairouz/Harvey.git
+cd Harvey
+pip install -r requirements.txt
+```
+
+2. Create the database and table in MySQL:
+
+```sql
+CREATE DATABASE Harvey;
+USE Harvey;
+
+CREATE TABLE harveyChats (
+    chat_id INT PRIMARY KEY AUTO_INCREMENT,
+    harveyResponse TEXT,
+    user_query TEXT,
+    retrieved_info TEXT,
+    info_helpfulness FLOAT
+);
+```
+
+3. Create a `.env` file in the project folder. Harvey connects to MySQL as `root` on `localhost`:
+
+```
+anthropic_key=your-anthropic-key
+tavily_key=your-tavily-key
+db_password=your-mysql-root-password
+```
+
+4. Run Harvey:
+
+```
+python demo.py
+```
+
+The first question takes longer because FastEmbed downloads its embedding model.
+
+> **Note:** Harvey can run terminal commands and write files without asking first, so run it in a folder and environment you trust.
+
 ## Project structure
 
 ```
 ├── agent.py                   # Graph, nodes, tools and routing
 ├── schema.py                  # Graph state and structured output schema
 ├── demo.py                    # Command line chat
+├── requirements.txt           # Python packages
 ├── RAG/
 │   ├── syntaxRAG.py           # Search, chunk, embed and rank
 │   └── ragtype.py             # Search query schema

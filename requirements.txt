@@ -1,0 +1,13 @@
+langchain
+langchain-core
+langchain-anthropic
+langchain-text-splitters
+langgraph
+tavily-python
+fastembed
+scikit-learn
+pandas
+numpy
+pydantic
+python-dotenv
+mysql-connector-python
