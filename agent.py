@@ -1,4 +1,4 @@
-from langchain.messages import HumanMessage, AIMessage, SystemMessage, Base 
+from langchain.messages import HumanMessage, AIMessage, SystemMessage
 from langgraph.types import RetryPolicy
 from langchain.tools import tool 
 from langgraph.prebuilt import ToolNode  
@@ -189,8 +189,7 @@ def retrieveSyntax(state: HarveyState) -> dict:
     userQuery = state["messages"][-1].content 
     data = f"create a simple search query to retrieve information from search engine regarding the following user-request: {userQuery}" 
     query = searchQueryModel.invoke(data)
-
-    documents = retrieve(query["search_query"]) 
+    documents = retrieve(query.search_query) 
     for doc in documents:
         information += doc.page_content
     return {"retrieved_info": information, "messages": [HumanMessage("Use this retrieved information if it helps: " + information)]}

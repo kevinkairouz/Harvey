@@ -2,7 +2,7 @@ from typing_extensions import TypedDict, Annotated, List, Literal, Union, Sequen
 from langchain.messages import HumanMessage, AIMessage
 import operator   
 from langchain_core.messages import BaseMessage
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 class HarveyState(TypedDict): 
     messages: Annotated[list[Union[HumanMessage, AIMessage]], operator.add] 
@@ -16,7 +16,7 @@ class HarveyState(TypedDict):
     useLITEGRAPH: bool 
 
 class qualityFormat(BaseModel): 
-    retrieved_info_quality: float 
+    retrieved_info_quality: float = Field("A numerical score that indicates how helpful was the information from our RAG system that ranges from 1-100")
 
 
     
