@@ -269,10 +269,7 @@ plainModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("ant
 evaluationModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).with_structured_output(qualityFormat)
 searchQueryModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).with_structured_output(WebSearch)
 
-# model = init_chat_model(model="qwen3:8b", model_provider="ollama").bind_tools([compileCode, appendFile, writeFile, checkPreviousChats])  
-# plainModel = init_chat_model(model="qwen3:8b", model_provider="ollama") 
-# evaluationModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(qualityFormat)
-# searchQueryModel = init_chat_model(model="qwen3:8b", model_provider="ollama").with_structured_output(WebSearch)
+
 graph = StateGraph(HarveyState)  
 toolsNode = ToolNode([compileCode, appendFile, writeFile, checkPreviousChats, readFile], name="toolsNode", messages_key="messages", handle_tool_errors=True) 
 
