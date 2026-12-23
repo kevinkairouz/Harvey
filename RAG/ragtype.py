@@ -1,5 +1,4 @@
-from typing import TypedDict
+from pydantic import BaseModel
 
-
-class WebSearch(TypedDict): 
+class WebSearch(BaseModel): 
     search_query: str
