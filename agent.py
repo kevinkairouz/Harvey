@@ -300,7 +300,6 @@ graph.add_conditional_edges("isCodingRelated", routeCodingRelated, {"preprocess"
 graph.add_edge("saveChatData", END)
 graph.add_edge("offtopic", END) 
 app = graph.compile(checkpointer) 
-app.get_graph().draw_png("workflow.png")
 
 
 def getResponse(query: str):
