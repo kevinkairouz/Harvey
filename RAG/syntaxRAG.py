@@ -24,12 +24,10 @@ def retrieve(query: str) -> list[Document]:
     chunks = textsplitter.split_documents(documents)
     texts = [chunk.page_content for chunk in chunks]
     embeddings = list(embedding_model.passage_embed(texts))
-    query_embedding = next(iter(embedding_model.query_embed(query)))
+    query_embedding = list(embedding_model.query_embed(query))[0]
     scores = np.dot(embeddings, query_embedding)
     sorted_scores = np.argsort(scores)[::-1]
     return [chunks[i] for i in sorted_scores[:3]]
-
-#come back to explain 26 the rag step of embeddings - numerical representation
 
 
 

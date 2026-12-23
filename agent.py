@@ -268,8 +268,6 @@ model = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropi
 plainModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key"))
 evaluationModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).with_structured_output(qualityFormat)
 searchQueryModel = ChatAnthropic(model_name="claude-haiku-5-5", api_key=os.getenv("anthropic_key")).with_structured_output(WebSearch)
-
-
 graph = StateGraph(HarveyState)  
 toolsNode = ToolNode([compileCode, appendFile, writeFile, checkPreviousChats, readFile], name="toolsNode", messages_key="messages", handle_tool_errors=True) 
 
