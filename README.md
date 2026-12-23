@@ -11,7 +11,7 @@ It searches the web for relevant documentation using the Tavily API, writes code
 * **Off-topic guardrail:** Claude checks each question and blocks anything that isn't about coding
 * **Query rewriting:** a scikit-learn machine learning model (classifier) rates how clear the question is, and unclear questions are rewritten by the LLM
 * **Human in the loop:** you approve or reject a rewritten question before Harvey uses it
-* **Retrieval scoring:** the LLM scores how useful the retrieved information was, and low scores trigger another search
+* **Retrieval scoring:** the LLM scores how useful the retrieved information was, and the score is saved so weak results can be reviewed later
 * **Short Term & Long Term Memory:** LangGraph's checkpointer keeps the current session, and Harvey can write its own SQL to search past sessions
 * **Logging:** every answered question is saved to MySQL with its response, retrieved context and score
 
@@ -25,7 +25,7 @@ It searches the web for relevant documentation using the Tavily API, writes code
 4. **retrieveSyntax:** turns the question into a search query, retrieves the most relevant chunks/pieces of information and provides them to the agent.
 5. **startAgent:** Claude answers using the system prompt and the conversation so far, including the retrieved chunks.
 6. **toolsNode:** runs any tools Claude asked for and sends the results back to `startAgent`. This repeats until no more tools are needed.
-7. **evaluateNode:** scores the retrieved information from 1 to 100. A score of 50 or below searches again.
+7. **evaluateNode:** scores the retrieved information from 1 to 100. The score is saved with the chat.
 8. **saveChatData:** saves the chat to MySQL Database.
 
 ## RAG pipeline
