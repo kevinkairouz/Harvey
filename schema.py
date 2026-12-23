@@ -12,6 +12,7 @@ class HarveyState(TypedDict):
     retrieved_info_quality: float 
     current_harvey_response: str 
     codingRelated: bool 
+    databaseTransaction: bool
 
 class qualityFormat(BaseModel): 
     retrieved_info_quality: float = Field("A numerical score that indicates how helpful/relevant was the information from our RAG system was that ranges from 1-100")
