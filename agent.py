@@ -31,7 +31,7 @@ checkpointer = InMemorySaver()
 prompt = """
 You are a helpful assistant named Harvey, (your name is Harvey) 
 and you will help write code for us and debug our code 
-internally before you write any code think about your work and analyze and reason 
+internally before you write any code, think about your work and analyze and reason 
 step by step interally before you provide any output
 
 """
@@ -109,7 +109,6 @@ def queryAuthRoute(state: HarveyState) -> str:
 
     
 def startAgent(state: HarveyState) -> dict:
-    instructions = prompt + "Use this retrieved information if it helps: " + state["retrieved_info"]
     response = model.invoke([SystemMessage(prompt)] + state["messages"])    
     for call in response.tool_calls:
         print("TOOL:", call["name"], call["args"])
